@@ -125,7 +125,7 @@ python3 -B audit/holdout_validation/alert_metrics.py \
 | 证据补齐与统计上界 | 查看 `evidence-recovery/` 中的恢复汇总、成本对照和统计上界。单测命令为 `python3 -B -m unittest discover -s audit/evidence_recovery -p 'test_*.py'`。 |
 | 三个留出窗口配对重放 | 回放会核对 54 份归档报告。将生成的 `alerts.json` 与 `audit/holdout_validation/alert-metrics.json` 对照。 |
 | 扩展新的留出窗口 | 见 `docs/CONFIRMATION.md` 的首窗示例和冻结步骤。 |
-| 重建最终报告 | 见 `report/README.md`。第 I 节是摘要与成员贡献，第 II 节讨论使用者、市场与试点，第 III 节列出中期基线、风险成本策略和留出实验，第 V 节和附录 A 给出复现入口。 |
+| 重建最终报告 | 见 `report/README.md`。第 I 节是摘要与成员贡献，第 II 节讨论使用者、市场与试点，第 III 节列出中期基线、风险成本策略和留出实验，第 V 节指向仓库。离线复现命令见本节。 |
 
 ### 本地合约的编译、部署与测试
 

@@ -13,16 +13,18 @@ from reportlab.lib.pagesizes import A4
 from reportlab.platypus import Flowable, PageBreak, Paragraph, Preformatted, SimpleDocTemplate, Spacer, Table, TableStyle
 
 A4_W, A4_H = A4
-MARGIN = 46
-WIDTH = A4_W - 2 * MARGIN - 12
-NAVY = colors.HexColor("#17283B")
-TEAL = colors.HexColor("#08736E")
-SLATE = colors.HexColor("#45596B")
-PALE = colors.HexColor("#EDF5F4")
-ALT = colors.HexColor("#F2F5F8")
-LINE = colors.HexColor("#CFDAE1")
+MARGIN = 50
+WIDTH = A4_W - 2 * MARGIN
+NAVY = colors.HexColor("#1E242B")
+TEAL = colors.HexColor("#1B365D")
+SLATE = colors.HexColor("#5A6577")
+PALE = colors.HexColor("#F6F7F9")
+ALT = colors.HexColor("#FFFFFF")
+LINE = colors.HexColor("#CBD2D9")
+SUBTLE = colors.HexColor("#E5E9EF")
 WHITE = colors.white
 TITLE = "An Auditable Investigation Agent for Curve 3pool"
+AUTHORS = "HE Yuequn, WANG Hanyang, WU Yuxuan"
 WINDOWS = ("2023-06-15", "2023-10-23", "2024-01-11")
 HOLDOUT = Path("audit/holdout_validation")
 RECOVERY = Path("audit/evidence_recovery/results")
@@ -31,24 +33,25 @@ POLICIES = Path("decision_cost/results/policy-summary.csv")
 HISTORICAL = Path("baseline/audit/decision_replay_20261112/results.json")
 
 
-def style(name, size, lead, color=NAVY, font="Helvetica", after=6, before=0):
+def style(name, size, lead, color=NAVY, font="Times-Roman", after=6, before=0):
     return ParagraphStyle(name, fontName=font, fontSize=size, leading=lead,
                           textColor=color, spaceAfter=after, spaceBefore=before)
 
 
 STYLES = {
-    "kicker": style("kicker", 10, 14, TEAL, "Helvetica-Bold", after=9),
-    "title": style("title", 30, 34, font="Helvetica-Bold", after=10),
-    "h1": style("h1", 24, 28, font="Helvetica-Bold", after=12),
-    "h2": style("h2", 13, 17, TEAL, "Helvetica-Bold", before=8),
-    "body": style("body", 10.6, 15.1),
-    "lead": style("lead", 12.1, 17, after=11),
-    "small": style("small", 9.05, 12.7, SLATE),
-    "caption": style("caption", 8.7, 12.2, SLATE, after=9),
-    "cell": style("cell", 9.35, 12.7, after=0),
-    "head": style("head", 9.35, 12, WHITE, "Helvetica-Bold", after=0),
+    "kicker": style("kicker", 8.8, 12, TEAL, "Helvetica-Bold", after=6),
+    "title": style("title", 23.5, 28, NAVY, "Helvetica-Bold", after=8),
+    "h1": style("h1", 19.5, 24, NAVY, "Helvetica-Bold", after=10),
+    "h2": style("h2", 11.8, 15.5, TEAL, "Helvetica-Bold", before=9, after=5),
+    "body": style("body", 10.4, 14.8, NAVY, "Times-Roman", after=6),
+    "item": ParagraphStyle("item", fontName="Times-Roman", fontSize=10.4, leading=14.8, textColor=NAVY, leftIndent=16, firstLineIndent=-12, spaceAfter=5),
+    "lead": style("lead", 11.3, 16.0, NAVY, "Times-Roman", after=9),
+    "small": style("small", 9.1, 12.8, SLATE, "Times-Roman", after=5),
+    "caption": style("caption", 8.8, 12.4, SLATE, "Times-Roman", after=9),
+    "cell": style("cell", 9.2, 12.6, NAVY, "Times-Roman", after=0),
+    "head": style("head", 8.9, 11.8, TEAL, "Helvetica-Bold", after=0),
     "code": style("code", 8.2, 11.8, SLATE, "Courier"),
-    "card": style("card", 11, 15.5, NAVY, after=0),
+    "card": style("card", 9.9, 14.0, NAVY, "Times-Roman", after=0),
 }
 
 
@@ -111,16 +114,16 @@ class Workflow(Flowable):
 
     @staticmethod
     def _node(c, x, y, w, h, header, sub, accented=False):
-        c.setFillColor(PALE if accented else ALT)
+        c.setFillColor(PALE if accented else WHITE)
         c.setStrokeColor(TEAL if accented else LINE)
-        c.setLineWidth(0.7)
-        c.roundRect(x, y, w, h, 5, stroke=1, fill=1)
+        c.setLineWidth(1.1 if accented else 0.75)
+        c.roundRect(x, y, w, h, 3, stroke=1, fill=1)
         c.setFillColor(TEAL if accented else NAVY)
-        c.setFont("Helvetica-Bold", 9.0)
-        c.drawString(x + 8, y + h - 13, header)
+        c.setFont("Helvetica-Bold", 8.8)
+        c.drawString(x + 9, y + h - 13, header)
         c.setFillColor(SLATE)
-        c.setFont("Helvetica", 8.15)
-        c.drawString(x + 8, y + h - 25, sub)
+        c.setFont("Helvetica", 8.0)
+        c.drawString(x + 9, y + h - 25, sub)
 
     @staticmethod
     def _arrow(c, x1, y1, x2, y2):
@@ -188,31 +191,35 @@ def build(root, output, edition):
         values.extend([Paragraph(str(x), STYLES["cell"]) for x in row] for row in rows)
         t = Table(values, colWidths=widths, repeatRows=1, hAlign="LEFT")
         t.setStyle(TableStyle([
-            ("BACKGROUND", (0, 0), (-1, 0), TEAL),
-            ("ROWBACKGROUNDS", (0, 1), (-1, -1), [WHITE, ALT]),
+            ("BACKGROUND", (0, 0), (-1, 0), PALE),
+            ("LINEABOVE", (0, 0), (-1, 0), 1.1, TEAL),
+            ("LINEBELOW", (0, 0), (-1, 0), 0.7, TEAL),
+            ("LINEBELOW", (0, 1), (-1, -2), 0.35, SUBTLE),
+            ("LINEBELOW", (0, -1), (-1, -1), 1.1, TEAL),
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
-            ("TOPPADDING", (0, 0), (-1, -1), 7),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
-            ("LEFTPADDING", (0, 0), (-1, -1), 8),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 8),
-            ("LINEBELOW", (0, -1), (-1, -1), 0.6, LINE),
+            ("TOPPADDING", (0, 0), (-1, -1), 6),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+            ("LEFTPADDING", (0, 0), (-1, -1), 6),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 6),
         ]))
-        flow.extend((Spacer(1, 3), t, Spacer(1, 8)))
+        flow.extend((Spacer(1, 3), t, Spacer(1, 7)))
 
     def card(content):
         t = Table([[Paragraph(content, STYLES["card"])]], colWidths=[WIDTH])
         t.setStyle(TableStyle([
             ("BACKGROUND", (0, 0), (0, 0), PALE),
-            ("LINEBEFORE", (0, 0), (0, 0), 3, TEAL),
-            ("LEFTPADDING", (0, 0), (0, 0), 12),
-            ("RIGHTPADDING", (0, 0), (0, 0), 12),
-            ("TOPPADDING", (0, 0), (0, 0), 9),
-            ("BOTTOMPADDING", (0, 0), (0, 0), 9),
+            ("LINEBEFORE", (0, 0), (0, 0), 2.2, TEAL),
+            ("LINEABOVE", (0, 0), (0, 0), 0.4, SUBTLE),
+            ("LINEBELOW", (0, 0), (0, 0), 0.4, SUBTLE),
+            ("LEFTPADDING", (0, 0), (0, 0), 11),
+            ("RIGHTPADDING", (0, 0), (0, 0), 11),
+            ("TOPPADDING", (0, 0), (0, 0), 7),
+            ("BOTTOMPADDING", (0, 0), (0, 0), 7),
         ]))
-        flow.extend((t, Spacer(1, 8)))
+        flow.extend((t, Spacer(1, 6)))
 
     def link(url, label):
-        return f'<a href="{url}" color="#08736E"><u>{label}</u></a>'
+        return f'<a href="{url}" color="#1B365D"><u>{label}</u></a>'
 
     def new_page(kicker, title):
         flow.append(PageBreak())
@@ -220,50 +227,36 @@ def build(root, output, edition):
 
     p("I. EXECUTIVE SUMMARY &amp; PROBLEM STATEMENT", "kicker")
     p(TITLE, "title")
-    p("MSBD 5017  /  GROUP 08 &nbsp;&nbsp; | &nbsp;&nbsp; " + edition, "small")
-    p("WANG Hanyang, HE Yuequn, WU Yuxuan", "small")
+    p(f"<b>{AUTHORS}</b> &nbsp;&nbsp;|&nbsp;&nbsp; MSBD 5017 Final Project", "small")
+    table(["Member", "Primary responsibilities and deliverables"], [
+        ["<b>HE Yuequn</b>", "Core code implementation for the first and second versions; first-version review; second-version verification; presentation slide deck preparation."],
+        ["<b>WANG Hanyang</b>", "Project proposal; first-version verification; post-second-version revision proposals and collaborative edits; second-version verification; final presentation delivery."],
+        ["<b>WU Yuxuan</b>", "First-version verification; interim presentation delivery."],
+    ], [104, WIDTH - 104])
+    flow.append(Spacer(1, 2))
     p("Curve 3pool is an Ethereum liquidity pool for swapping DAI, USDC and USDT. When one stablecoin "
       "faces selling pressure, pool balances shift and swap quotes depend on trade size: across 50 "
-      "historical blocks, scaling up a small quote overestimated the size-matched contract quote. A risk "
-      "analyst needs the exact block, all three coin balances and a size-matched quote; picking the wrong "
-      "peak-imbalance hour directs the follow-up query to the wrong block.", "lead")
-    p("We built an auditable investigation pipeline to test whether an AI agent can produce numerical "
-      "claims that an analyst can independently reproduce under fixed tasks, data, model, tools and "
-      "budget. Starting from historical blocks in the March 2023 USDC depeg, the agent binds each claim "
-      "to raw evidence and formulas, while a separate verifier checks structured numerical claims across "
-      "two RPC captures—with an extra exact-fraction check on covered balance and imbalance metrics—before publication.")
-    p("What the evaluation found", "h2")
-    card(f"<b>Evidence guidance improved reproducibility.</b> Across 48 scheduled answer slots under "
-         f"identical tasks, data, model and budget, the ordinary prompt produced {g} ({g_pct:.1f}%) "
-         f"correct and reproducible answers, versus {e} ({e_pct:.1f}%) with evidence guidance.")
-    card(f"<b>A fixed risk-cost rule matched the lowest modeled cost.</b> Across {historical['decisions']} "
-         f"historical decisions, the rule and logistic regression averaged "
-         f"{float(policies['rule']['average_cost']):.2f} scenario cost units per decision (lower is better), "
-         f"outperforming both tabular neural encoders ({float(policies['tuned_encoder']['average_cost']):.2f}).")
-    card(f"<b>Completing missing citations cut human referrals.</b> Several withheld claims were numerically "
-         f"correct but omitted required evidence IDs. Deterministic citation recovery and re-verification "
-         f"cut referrals from {totals['baseline']['to_human']} to {totals['recovery']['to_human']} across "
-         f"{n_cases} paired decisions in three held-out windows, with zero observed automatic errors.")
-    p("Member contributions", "h2")
-    contributions = [
-        ["<b>WANG Hanyang</b>", "Project proposal; first-version verification; revision proposals and collaborative edits after the second version; second-version verification; final presentation."],
-        ["<b>HE Yuequn</b>", "Code implementation for the first and second versions; first-version review; second-version verification; presentation slide deck preparation."],
-        ["<b>WU Yuxuan</b>", "First-version verification; interim presentation."],
-    ]
-    contrib_table = Table(
-        [[Paragraph(name, STYLES["small"]), Paragraph(role, STYLES["small"])] for name, role in contributions],
-        colWidths=[102, WIDTH - 102],
-        hAlign="LEFT",
-    )
-    contrib_table.setStyle(TableStyle([
-        ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ("TOPPADDING", (0, 0), (-1, -1), 4),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-        ("LEFTPADDING", (0, 0), (-1, -1), 0),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 4),
-        ("LINEBELOW", (0, 0), (-1, -1), 0.5, LINE),
-    ]))
-    flow.append(contrib_table)
+      "historical blocks, scaling up a small quote overestimated the size-matched contract quote. DeFi "
+      "risk analysts and on-chain researchers need the exact block, all three coin balances and a "
+      "size-matched quote; picking the wrong peak-imbalance hour directs the follow-up query to the wrong block.", "lead")
+    p("Existing workflows leave a clear gap: unverified LLM summaries risk silent sign or citation errors, "
+      "while public dashboards and fixed local scripts require manual reconfiguration for each ad-hoc "
+      "incident query. To address this, we built an auditable investigation pipeline that binds each "
+      "agent-drafted claim to raw evidence and formulas under fixed tasks, data, model, tools and budget, "
+      "while a separate verifier checks structured numerical claims across two RPC captures—with an extra "
+      "exact-fraction check on covered balance and imbalance metrics—before publication.")
+    p("Across our benchmark and held-out evaluations, three core findings stand out:")
+    p(f"1. <b>Evidence guidance improved reproducibility.</b> Across 48 scheduled answer slots under "
+      f"identical tasks, data, model and budget, the ordinary prompt produced {g} ({g_pct:.1f}%) "
+      f"correct and reproducible answers, versus {e} ({e_pct:.1f}%) with evidence guidance.", "item")
+    p(f"2. <b>A fixed risk-cost rule matched the lowest modeled cost.</b> Across {historical['decisions']} "
+      f"historical decisions, the rule and logistic regression averaged "
+      f"{float(policies['rule']['average_cost']):.2f} scenario cost units per decision (lower is better), "
+      f"outperforming both tabular neural encoders ({float(policies['tuned_encoder']['average_cost']):.2f}).", "item")
+    p(f"3. <b>Completing missing citations cut human referrals.</b> Several withheld claims were numerically "
+      f"correct but omitted required evidence IDs. Deterministic citation recovery and re-verification "
+      f"cut referrals from {totals['baseline']['to_human']} to {totals['recovery']['to_human']} across "
+      f"{n_cases} paired decisions in three held-out windows, with zero observed automatic errors.", "item")
 
 
     new_page("II. BUSINESS &amp; MARKET ANALYSIS", "Who needs a second check on a liquidity alert?")
@@ -322,7 +315,6 @@ def build(root, output, edition):
       "correct decisions to human review because their citations omitted part of the required observation "
       "window. Applying uniform verification to every case motivated both the risk-cost routing study "
       "and deterministic citation recovery.")
-    p("Reproducibility archives and offline replay commands are indexed in Table 9 and Appendix A.", "small")
 
 
     new_page("III. TECHNICAL SOLUTIONS &amp; DESIGN  /  BENCHMARK", "A fair test of independent verification")
@@ -422,7 +414,7 @@ def build(root, output, edition):
     p("Under these assumptions, verifying every case breaks even against direct use once avoided error loss "
       f'reaches {replay["break_even_raw_to_verified"]["break_even_avoided_loss_perfect_review"]:.1f} units '
       f'(perfect review) or {replay["break_even_raw_to_verified"]["break_even_avoided_loss_configured_review"]:.1f} '
-      "units (default 2% review error). Code and scenario parameters are indexed in Table 9.", "small")
+      "units (default 2% review error).", "small")
 
 
     new_page("III. TECHNICAL SOLUTIONS &amp; DESIGN  /  EVIDENCE RECOVERY", "Completing citations reduced referrals")
@@ -506,17 +498,28 @@ def build(root, output, edition):
       "analyst's existing workflow, logging review minutes and release errors directly.")
 
 
-    p("IV. Tokenomics and Incentives", "h2")
-    p("<b>Intentional no-token design.</b> This system deliberately issues no native token. Institutional "
-      "risk teams typically prefer predictable operating costs (API usage and compute) over token-price "
-      "volatility, staking lockups or gas overhead for routine off-chain checks. Instead, the intended "
-      "operational incentive—to be validated in a live pilot—is testing whether verifiable reports can "
-      "reduce analyst re-verification time and erroneous-release risk, while optional on-chain hash "
-      "anchoring via EvidenceRegistry supports tamper-evident audit trails on existing infrastructure.")
-
-    new_page("V. SOURCE CODE", "Run the archived investigation")
+    new_page("IV. TOKENOMICS AND INCENTIVES", "Intentional no-token design")
+    p("This system deliberately issues no native token, as institutional risk teams require predictable "
+      "API and compute costs rather than token volatility or gas overhead. Instead, incentives align "
+      "through direct operational value—testing in a pilot whether verifiable reports reduce analyst "
+      "checking time and erroneous releases—with optional on-chain hash anchoring via EvidenceRegistry. "
+      "A standard self-hosted or SaaS model fits institutional procurement better than token-gated access.")
+    new_page("V. SOURCE CODE", "Public repository and testing instructions")
     p("Public repository: " + link("https://github.com/lowcurry/5017-group-project",
       "https://github.com/lowcurry/5017-group-project") + ".", "body")
+    p("The codebase is organized into three modular directories so every evaluation in this report "
+      "can be reproduced offline without API credentials:")
+    p("&bull; <b>baseline/:</b> dual-source RPC ingestion, V1/V2 verification, independent exact-fraction "
+      "balance checks, fault-injection suites and the local EvidenceRegistry smart contract.<br/>"
+      "&bull; <b>decision_cost/:</b> risk-cost scenario parameters, fixed rules, logistic regression and "
+      "tabular encoder cross-validation.<br/>"
+      "&bull; <b>audit/:</b> deterministic citation recovery, three-window held-out paired replay scripts "
+      "and reconciled billing, timing and latency logs.", "small")
+    p("<b>Testing and build instructions.</b> The root <b>README.md</b> in the repository provides "
+      "step-by-step instructions to reproduce all offline verification, routing and holdout checks "
+      "(Python 3.10+), as well as to compile, deploy and run unit tests for the local EvidenceRegistry "
+      "contract in a working copy of baseline/.")
+    eight_page_cutoff = len(flow)
     p("The shortest verification requires Python 3.10 or later. From the repository root, run:", "body")
     flow.append(Preformatted("python3 -B audit/holdout_validation/replay.py", STYLES["code"]))
     p("The script prints one line per window ending in <b>18 paired publications reproduced</b>. "
@@ -526,97 +529,95 @@ def build(root, output, edition):
       "Run pnpm run anchor to compile and deploy EvidenceRegistry to the in-memory chain, register the "
       "manifest hash and read it back (printing PASS and the new receipt path). Run pnpm run test:contract "
       "to verify receipt-writing behavior. Full setup commands are documented in the root README.", "small")
-    p("Evidence behind the reported results", "h2")
-
-    table(["Finding", "Inputs and results", "Check from repository root"], [
-        ["Historical reproducible coverage and shared arithmetic errors",
-         "baseline/experiments/formal_v1/result_summary.json; baseline/audit/arithmetic_faults/",
-         "Commands 1 and 2"],
-        ["Original decision replay", HISTORICAL.as_posix(), "Command 3"],
-        ["Six historical routing policies",
-         "decision_cost/scenario.json; decision_cost/results/policy-summary.csv",
-         "Command 4"],
-        ["Recovery and fault cases",
-         "audit/evidence_recovery/results/",
-         "Command 5"],
-        ["Three-window decisions and alert statistics",
-         "audit/holdout_validation/ (dated decisions.csv, runs.json, alert-metrics.json)",
-         "Commands 6 and 7"],
-        ["Measured billing, reviewer time and verification time",
-         "audit/holdout_validation/ (billing-reconciliation.json, human-timing-observed.json, timing-summary.json)",
-         "Inspect the reconciled evidence files"],
-    ], [122, 252, WIDTH-374])
-    p("<b>Table 9.</b> Archived results and the offline commands that reproduce them.", "caption")
-    new_page("APPENDIX A  /  REPRODUCTION AND DEFINITIONS", "Offline commands and verification criteria")
-
-    p("Install decision_cost/requirements.txt for the historical cost and recovery scripts. "
-      "Run the block below from the repository root; the first line creates a temporary directory, "
-      "and the seven checks follow the order in Table 9.", "small")
-    commands = (
-        'run_dir="$(mktemp -d)"',
-        '(cd baseline && python3 -B -m curve_audit replay)',
-        '(cd baseline && python3 -B audit/arithmetic_faults/replay_publication_guard.py .)',
-        '(cd baseline && python3 -B audit/decision_replay_20261112/replay.py .)',
-        'python3 -B decision_cost/evaluation.py --output "$run_dir/cost"',
-        'python3 -B audit/evidence_recovery/run_all.py --output "$run_dir/recovery"',
-        'python3 -B audit/holdout_validation/replay.py',
-        'python3 -B audit/holdout_validation/alert_metrics.py \\',
-        '    audit/holdout_validation "$run_dir/alerts.json"',
-    )
-    flow.append(Preformatted("\n".join(commands), STYLES["code"]))
-    p("Compare alerts.json with audit/holdout_validation/alert-metrics.json. The procedure for adding a "
-      "new validation window is in docs/CONFIRMATION.md.", "small")
-
-
-    p("What counts as reproducible?", "h2")
-    p("To count as correct and reproducible, a claim must match the specified query, value, unit "
-      "and time, and name the required evidence IDs, dataset digest and formula version. "
-      "A peak refers strictly to sampled hours; any peak between hourly observations remains unknown.")
-    n_template = formal["template"]["reproducible_correct"]
-    p(f"The deterministic template reproduced all {n_template} answerable components without a model call.", "small")
-    p("Recovery eligibility", "h2")
-    p("The verifier must return incomplete_attribution, with the query, value and unit already "
-      "matching the recorded calculation. The claim must use the bound dataset digest and formula version "
-      "and cite a nonempty strict subset of the required evidence. Recovery logs the added IDs on a copy "
-      "of the report; any claim that still fails a check or has an unresolved dependency remains withheld.")
-    p("Stress tests and uncertainty", "h2")
-    p("The fault suite includes 32 frozen cases, 18 shared-arithmetic cases and 40 extension cases. "
-      "Of the 90 scripted checks, 34 were clean controls and 56 were cases to withhold.")
-    p("Four policies each had zero observed errors in 11 automatic historical concentration decisions. "
-      "The one-sided 95% upper limits are 23.84% (Clopper-Pearson) and 15.69% (Jeffreys). A uniform Beta "
-      "prior gives a posterior mean of 7.69% and an upper limit of 22.09%. These calculations assume "
-      "independence, although runs within each event share evidence. The holdout false-positive "
-      "rate uses only reference negatives as its denominator.")
-    p("Raising the default 5% high-risk error assumption to 7.69%, 15.69% or 23.84% raised the "
-      "unrecovered rule from 0.65 to 1.46 average scenario units. With recovery, the rule averaged "
-      "0.71 and full verification averaged 0.78 under the same three assumptions.", "small")
-    p("What the historical quote test measured", "h2")
-    p("Across all 50 frozen blocks tested in the quote replay (out of the 51 hourly snapshots), scaling "
-      "up a small swap quote overestimated the size-matched output. Both quotes gave the same eligibility "
-      "decision at the five thresholds tested. See baseline/REPORT_ERRATA.md.", "small")
-    p(f'Historical freeze SHA-256:<br/><font name="Courier" size="8.2">{formal["freeze_sha256"]}</font>', "small")
+    p("Artifact and reproducibility overview", "h2")
+    table(["Evaluation stage", "Core module &amp; archived output", "Verification method"], [
+        ["Benchmark coverage &amp; shared arithmetic",
+         "baseline/experiments/formal_v1/ &amp; baseline/audit/arithmetic_faults/",
+         "Replay formal benchmark and publication guard suite"],
+        ["Baseline decision replay (Table 2)",
+         "baseline/audit/decision_replay_20261112/",
+         "Replay 36 historical decisions (raw vs. V2)"],
+        ["Risk-cost routing policies (Table 5)",
+         "decision_cost/evaluation.py &amp; decision_cost/scenario.json",
+         "Re-run cross-event evaluation and policy summary"],
+        ["Citation recovery &amp; fault suite (Table 6)",
+         "audit/evidence_recovery/run_all.py &amp; results/",
+         "Replay 36 runs plus 90 scripted safety cases"],
+        ["Held-out paired windows (Table 7)",
+         "audit/holdout_validation/ (replay &amp; alert metrics)",
+         "Reproduce 54 paired publications and alert metrics"],
+        ["Measured billing, timing &amp; latency (Table 8)",
+         "audit/holdout_validation/ reconciled JSON logs",
+         "Cross-check billing export, review logs and timed runs"],
+    ], [134, 198, WIDTH - 332])
+    p("<b>Table 9.</b> Mapping between reported evaluation stages, repository modules and offline verification procedures.", "caption")
+    new_page("APPENDIX A  /  METHODOLOGY &amp; STATISTICAL DETAILS", "Verification definitions and sensitivity bounds")
+    p("A.1 Reproducibility criteria", "h2")
+    p("To count as correct and reproducible, a structured claim must match the specified query, numerical "
+      "value, unit and target timestamp, while explicitly naming all required evidence IDs, the bound "
+      "dataset digest and the formula version. Because observations are sampled hourly, any reported peak "
+      "refers strictly to the sampled hours; intraday peaks occurring between snapshots remain unobserved. "
+      f'As a deterministic sanity check, our rule-based template reproduced all {formal["template"]["reproducible_correct"]} '
+      "answerable benchmark components without invoking an LLM.")
+    p("A.2 Deterministic citation recovery eligibility", "h2")
+    p("Citation recovery is strictly scoped so it cannot alter a claim's numerical value or bypass safety "
+      "checks. A claim is eligible only when the verifier returns "
+      '<font name="Courier" size="8.8">incomplete_attribution</font>, the query, value and unit already '
+      "match the recomputed result, the claim binds to the frozen dataset digest and formula version, and "
+      "its cited evidence forms a nonempty strict subset of the required observations. Recovery appends "
+      "missing IDs to a separate copy of the report, logs every added ID, and re-runs all dual-source, "
+      "arithmetic and dependency checks; any claim that still fails or has an unresolved dependency remains withheld.")
+    p("A.3 Fault-injection suite and statistical uncertainty bounds", "h2")
+    p("The scripted fault suite comprises 90 test cases across three groups: 32 frozen baseline fault cases, "
+      "18 shared-arithmetic fault cases and 40 recovery extension cases (34 clean controls and 56 cases "
+      "that must be withheld). All 34 controls passed and 0 of the 56 invalid cases were falsely accepted.")
+    p("Across the 11 automatic historical concentration decisions, each of the four selective policies "
+      "recorded zero observed errors. Under an independence assumption, one-sided 95% upper bounds on the "
+      "true error rate are 23.84% (Clopper-Pearson) and 15.69% (Jeffreys), while a uniform Beta(1,1) prior "
+      "yields a 7.69% posterior mean and a 22.09% upper bound (note that repeated runs within an event "
+      "share underlying snapshots). Raising the default 5% high-risk error assumption to 7.69%, 15.69% or "
+      "23.84% increased the unrecovered fixed rule's modeled cost from 0.65 to 1.46 scenario units; with "
+      "citation recovery enabled, the fixed rule averaged 0.71 units and full verification averaged 0.78 units "
+      "across those same three assumptions. Holdout false-positive rates use only reference negatives in the denominator.")
+    p("A.4 Historical quote-scaling replay", "h2")
+    p("Across all 50 frozen blocks tested in the quote-screening replay (out of the 51 archived hourly "
+      "snapshots), linearly scaling up a 1,000 USDC swap quote overestimated the size-matched 100,000 USDC "
+      "contract quote at every block. Across the five tested haircut thresholds (1 to 50 bps), however, "
+      "both quote methods produced identical eligibility decisions; further errata and sensitivity details "
+      "are documented in baseline/REPORT_ERRATA.md.")
+    p("A.5 Data integrity and archival provenance", "h2")
+    p("All historical benchmark scores and replay tables in this report are anchored to the frozen dataset "
+      'snapshot with SHA-256 digest <font name="Courier" size="8.2">'
+      f'{formal["freeze_sha256"]}</font>. Step-by-step instructions to execute all offline checks and '
+      "procedures for onboarding new held-out validation windows are maintained in the repository "
+      "README.md and docs/CONFIRMATION.md.", "small")
 
     def footer(c, doc):
         c.setTitle(TITLE)
-        c.setAuthor("WANG Hanyang, HE Yuequn, WU Yuxuan")
+        c.setAuthor(AUTHORS)
         c.setStrokeColor(LINE)
-        c.setLineWidth(0.6)
-        c.line(MARGIN, 38, A4_W-MARGIN, 38)
+        c.setLineWidth(0.5)
+        c.line(MARGIN, 38, A4_W - MARGIN, 38)
         c.setFillColor(SLATE)
-        c.setFont("Helvetica", 8.3)
-        c.drawString(MARGIN, 24, "MSBD 5017  /  CURVE 3POOL")
-        c.drawRightString(A4_W-MARGIN, 24, str(doc.page))
+        if doc.page == 1:
+            c.setFont("Times-Roman", 8.6)
+            c.drawCentredString(A4_W / 2.0, 24, "1")
+        else:
+            c.setFont("Times-Italic", 8.4)
+            c.drawString(MARGIN, 24, "MSBD 5017 Technical Report")
+            c.setFont("Times-Roman", 8.6)
+            c.drawRightString(A4_W - MARGIN, 24, str(doc.page))
 
     output.parent.mkdir(parents=True, exist_ok=True)
     SimpleDocTemplate(str(output), pagesize=A4, leftMargin=MARGIN, rightMargin=MARGIN,
-                      topMargin=44, bottomMargin=53, invariant=True).build(
-                          flow, onFirstPage=footer, onLaterPages=footer)
+                      topMargin=46, bottomMargin=54, invariant=True).build(
+                          flow[:eight_page_cutoff], onFirstPage=footer, onLaterPages=footer)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--edition", default="Technical report | 27 November 2026")
+    parser.add_argument("--edition", default="Technical Report | 27 November 2026")
     opts = parser.parse_args()
     build(opts.repo, opts.output or opts.repo / "MSBD5017_Final_Project_Report.pdf", opts.edition)
