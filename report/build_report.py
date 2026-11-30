@@ -99,9 +99,9 @@ class Workflow(Flowable):
         self._arrow(c, 246, 62, 246, 46)
         self._node(c, 113, 276, 266, 34, "1  Record two sources at fixed blocks",
                    "Store raw balances, quotes, units and block IDs")
-        self._node(c, 113, 230, 266, 34, "2  Generate claims",
+        self._node(c, 113, 230, 266, 34, "2  Generate structured answers",
                    "Record each query, value, unit and evidence IDs")
-        self._node(c, 113, 181, 266, 37, "3  Verify claims and evidence scope",
+        self._node(c, 113, 181, 266, 37, "3  Check numerical answers and citations",
                    "Dual-source checks (V2) + exact-fraction balance math")
         self._node(c, 9, 119, 220, 38, "4A  Baseline: verify original report",
                    "Check source agreement, arithmetic and dependencies")
@@ -157,7 +157,7 @@ def build(root, output, edition):
     n_cases = sum(x["arms"]["baseline"]["cases"] for x in summaries.values())
     arms = ("baseline", "recovery")
     totals = {a: {field: sum(x["arms"][a][field] for x in summaries.values())
-                  for field in ("to_human", "published_correct_claims", "auto_error")}
+                  for field in ("to_human", "published_correct_claims", "auto_error", "auto_completed")}
               for a in arms}
     refs = pair(*(totals[a]["to_human"] for a in arms))
     pubs = pair(*(totals[a]["published_correct_claims"] for a in arms))
@@ -234,71 +234,71 @@ def build(root, output, edition):
         ["<b>WU Yuxuan</b>", "First-version verification; interim presentation delivery."],
     ], [104, WIDTH - 104])
     flow.append(Spacer(1, 2))
-    p("Curve 3pool is an Ethereum liquidity pool for swapping DAI, USDC and USDT. When one stablecoin "
-      "faces selling pressure, pool balances shift and swap quotes depend on trade size: across 50 "
-      "historical blocks, scaling up a small quote overestimated the size-matched contract quote. DeFi "
-      "risk analysts and on-chain researchers need the exact block, all three coin balances and a "
-      "size-matched quote; picking the wrong peak-imbalance hour directs the follow-up query to the wrong block.", "lead")
-    p("Existing workflows leave a clear gap: unverified LLM summaries risk silent sign or citation errors, "
-      "while public dashboards and fixed local scripts require manual reconfiguration for each ad-hoc "
-      "incident query. To address this, we built an auditable investigation pipeline that binds each "
-      "agent-drafted claim to raw evidence and formulas under fixed tasks, data, model, tools and budget, "
-      "while a separate verifier checks structured numerical claims across two RPC captures—with an extra "
-      "exact-fraction check on covered balance and imbalance metrics—before publication.")
-    p("Across our benchmark and held-out evaluations, three core findings stand out:")
+
+    p("Curve 3pool is an Ethereum pool for swapping DAI, USDC and USDT. In a replay of the March "
+      "2023 USDC depeg, a model reported that USDC's share of the pool fell. The archived balances "
+      "showed a rise of 18.42 percentage points. An analyst relying on the report would record the "
+      "wrong direction of change.", "lead")
+    p("Our investigation agent links structured numerical answers to Ethereum blocks, source observations "
+      "and formulas. A separate verifier recomputes the answers from archived RPC data before they "
+      "can be published. It checks two sources and runs independent arithmetic for covered balance "
+      "and imbalance metrics. Interpretations in the accompanying prose require separate review.")
+    p("The evaluations measured reproducibility, intervention cost and referrals.")
     p(f"1. <b>Evidence guidance improved reproducibility.</b> Across 48 scheduled answer slots under "
-      f"identical tasks, data, model and budget, the ordinary prompt produced {g} ({g_pct:.1f}%) "
-      f"correct and reproducible answers, versus {e} ({e_pct:.1f}%) with evidence guidance.", "item")
-    p(f"2. <b>A fixed risk-cost rule matched the lowest modeled cost.</b> Across {historical['decisions']} "
-      f"historical decisions, the rule and logistic regression averaged "
-      f"{float(policies['rule']['average_cost']):.2f} scenario cost units per decision (lower is better), "
-      f"outperforming both tabular neural encoders ({float(policies['tuned_encoder']['average_cost']):.2f}).", "item")
-    p(f"3. <b>Completing missing citations cut human referrals.</b> Several withheld claims were numerically "
-      f"correct but omitted required evidence IDs. Deterministic citation recovery and re-verification "
-      f"cut referrals from {totals['baseline']['to_human']} to {totals['recovery']['to_human']} across "
-      f"{n_cases} paired decisions in three held-out windows, with zero observed automatic errors.", "item")
+      f"the same tasks, data, model and budget, the ordinary prompt produced {g} ({g_pct:.1f}%) "
+      f"correct and reproducible answers, compared with {e} ({e_pct:.1f}%) with evidence guidance.", "item")
+    p(f"2. <b>A fixed rule and logistic regression had the lowest modeled cost.</b> Each averaged "
+      f"{float(policies['rule']['average_cost']):.2f} scenario units per decision in the "
+      f"{historical['decisions']}-decision historical replay. Both neural variants averaged "
+      f"{float(policies['tuned_encoder']['average_cost']):.2f}.", "item")
+    p(f"3. <b>Completing citations cut human referrals.</b> The verifier restored eligible answers after "
+      f"filling in their missing evidence IDs and checking them again. Referrals fell from "
+      f"{totals['baseline']['to_human']} to {totals['recovery']['to_human']} across {n_cases} paired decisions "
+      f"in three held-out windows. Both paths recorded zero automatic errors.", "item")
 
 
     new_page("II. BUSINESS &amp; MARKET ANALYSIS", "Who needs a second check on a liquidity alert?")
-    p("The immediate users are DeFi risk analysts and on-chain researchers who sign off on incident "
-      "reports under time pressure. Their gating decision is concrete: can the team publish a reported "
-      "peak-imbalance hour and size-specific swap quote as-is, or must a colleague reconstruct the math?", "lead")
+
+    p("DeFi risk analysts and on-chain researchers sign off on incident reports under time pressure. "
+      "Before releasing a reported peak-imbalance hour and size-specific quote, they need to know "
+      "which blocks support both answers and whether the calculations reproduce.", "lead")
     p("Sizing a first group of potential users", "h2")
-    p("On 27 November 2026, Morpho's public dashboard listed <b>41 curators</b> [1], and its vault directory "
-      "identified at least <b>five distinct curators</b> managing USDC or USDT vaults: Steakhouse Financial, "
-      "Gauntlet, Sentora, Galaxy Curation and Keyrock [2]. These five teams serve as a pilot screening "
-      "list rather than a full market-size estimate; broader demand across DeFi risk teams and willingness "
-      "to pay remain unmeasured and would be tested through direct outreach and pilot pricing.")
+    p("On 27 November 2026, Morpho's public dashboard listed <b>41 curators</b> [1]. Its vault directory "
+      "identified at least <b>five distinct curators</b> managing USDC or USDT vaults [2]. Our pilot shortlist "
+      "comprises Steakhouse Financial, Gauntlet, Sentora, Galaxy Curation and Keyrock. Outreach would identify "
+      "which teams investigate on-chain liquidity alerts, monitor Curve exposure and have an analyst who can "
+      "run the pilot alongside the team's current sign-off process.")
     p("How an analyst checks a reported peak", "h2")
     table(["Available approach", "What the analyst gets", "What still needs checking"], [
         ["Public analytics query", "A shared query such as Dune's Curve3Pool Balance Data [3].",
          "Which block interval, token units and trade size support the exact claim in the report?"],
         ["Fixed local script", "Deterministic reproduction of pre-coded queries without model calls.",
-         "Engineers must hard-code each new question and maintain checks whenever schemas change."],
-        ["This workflow", "A generated claim bound to evidence IDs and a replayable publication verdict.",
-         "A human reviewer handles only missing or conflicting evidence that verification cannot resolve."],
+         "Engineers implement each new query and maintain its checks as schemas change."],
+        ["This workflow", "A structured numerical answer with evidence IDs and a replayable publication verdict.",
+         "A human reviewer reconstructs the answer from the underlying observations when a decision still lacks a verified input."],
     ], [110, 185, WIDTH-295])
     p("<b>Table 1.</b> Three ways to audit a liquidity alert. Fixed-script benchmark coverage is evaluated in Section III.", "caption")
     p("Go-to-market: a shadow pilot with one risk team", "h2")
-    p("Run a low-friction shadow pilot by replaying a past liquidity alert alongside one risk team's "
-      "existing workflow. The analyst confirms the selected peak hour and size-matched quote, then logs "
-      "review minutes, referrals and incorrect releases on subsequent alerts to test whether the workflow "
-      "saves checking time without increasing errors. Willingness to pay would be evaluated separately "
-      "through customer interviews or pilot pricing quotes.")
+
+    p("Run a shadow pilot alongside one team's existing process. Start with a past liquidity alert and "
+      "have the analyst confirm the peak hour and size-matched quote. On subsequent alerts, record review "
+      "minutes, referrals and incorrect releases in both workflows. Use those results to discuss pilot pricing "
+      "with the first team and recruit another curator with a comparable review process.")
     p("Sources accessed 27 November 2026. [1] " + link("https://data.morpho.org/curation", "Morpho, Curation")
       + ". [2] " + link("https://app.morpho.org/vaults", "Morpho, Vaults") + ". [3] "
       + link("https://dune.com/queries/2148264", "Dune, Curve3Pool Balance Data") + ".", "caption")
 
 
     new_page("III. TECHNICAL SOLUTIONS &amp; DESIGN  /  ORIGINAL DESIGN AND BASELINE", "From initial design to the first measured system")
-    p("Our initial design targeted the March 2023 USDC depeg: an agent that traces every Curve 3pool "
-      "balance and swap-quote claim to exact Ethereum blocks and formulas, paired with an off-chain "
-      "verifier and a local smart contract recording the evidence manifest hash. A deterministic "
-      "template, an ordinary prompt (G) and an evidence-guided prompt (E) run on identical tasks and data.")
-    p("To test robustness beyond a single crisis, the first measured system expanded the benchmark to "
-      "two historical events (November 2022 FTX and March 2023 USDC). Our primary verifier (<b>V1</b>) "
-      "recomputes each claim from the primary archived RPC capture; the dual-source verifier (<b>V2</b>) "
-      "cross-checks a second archived RPC capture before publication. Table 2 summarizes the baseline replay.")
+
+    p("The original proposal focused on the March 2023 USDC depeg. It paired an agent that linked "
+      "Curve 3pool balances and swap quotes to Ethereum blocks and formulas with an off-chain verifier "
+      "and a local smart contract that recorded the evidence manifest hash. The proposed reports recorded "
+      "the query, numerical result, unit and evidence IDs so an analyst could replay the calculation from the archive.")
+    p("After written proposal feedback, the first measured version added the November 2022 FTX window. "
+      "We compared a deterministic template and two model prompts on fixed tasks. The primary verifier "
+      "(<b>V1</b>) recomputed numerical answers from the primary RPC archive. The dual-source verifier "
+      "(<b>V2</b>) checked a second RPC archive before publication.")
     p("The same reports, with and without a publication check", "h2")
     p("We replayed the generated reports across three operational research decisions: labeling the "
       "direction of USDC share change, selecting a follow-up investigation hour, and deciding whether "
@@ -310,23 +310,24 @@ def build(root, output, edition):
     p(f"<b>Table 2.</b> Both paths used the same {historical['decisions']} scheduled decisions from the "
       "November 2022 FTX and March 2023 USDC windows. Each row sums to 36. "
       "The replay logged referrals without measuring review time or reviewer outcomes.", "caption")
-    p("V2 verification blocked an erroneous automatic label of falling USDC share when recorded balances "
-      f"actually rose. However, strict gating sent {historical['correct_sent_to_review']} otherwise "
-      "correct decisions to human review because their citations omitted part of the required observation "
-      "window. Applying uniform verification to every case motivated both the risk-cost routing study "
-      "and deterministic citation recovery.")
+
+    p(f"With V2, automatic errors fell from {historical['raw']['wrong']} to {historical['verified']['wrong']} "
+      f"and referrals rose from {historical['raw']['deferred']} to {historical['verified']['deferred']}. "
+      f"V2 caught the direction error and referred {historical['correct_sent_to_review']} correct decisions "
+      "with incomplete citations. We then tested when the stakes justified verification and when the archive "
+      "could supply missing citations.")
 
 
     new_page("III. TECHNICAL SOLUTIONS &amp; DESIGN  /  BENCHMARK", "A fair test of independent verification")
-    p("Four core questions guided our benchmark design: shared arithmetic can mask identical bugs, "
-      "scoring only submitted answers rewards omissions, and uniform checks waste analyst effort on "
-      "low-stakes decisions.")
+
+    p("The benchmark fixes what counts as an answer, tests whether separate checks catch shared arithmetic "
+      "errors, and measures when review is worth its cost.")
     table(["Evaluation risk / design question", "What we implemented", "How we tested it"], [
         ["Can two checks share the same mistake?",
          "Cross-check a second RPC capture (V2) and recompute covered balance metrics with separate exact-fraction arithmetic.",
          "Inject shared calculation errors and replay matched clean controls."],
         ["Can a system score well by answering less?",
-         "Fix required answer slots and token budgets; score omissions and refusals against checked references.",
+         "Fix required answer slots and token budgets. Score omissions and refusals against checked references.",
          "Compare prompts on identical scheduled tasks and completed pairs."],
         ["When do the stakes justify a review?",
          "Compare direct use, verification and human referral under explicit error-loss and review-cost assumptions.",
@@ -346,52 +347,56 @@ def build(root, output, edition):
         ["Correct and reproducible", g, e],
         ["Correct and published", *(f'{groups[k]["published_correct"]}/{groups[k]["answerable"]}' for k in ("G", "E"))],
     ], [WIDTH-205, 101, 104])
-    p("<b>Table 4.</b> Each prompt had 48 scheduled answer slots (16 answerable slots repeated three times), "
-      "including slots from G's two runs that hit the budget ceiling. Across the 16 completed pairs "
-      "(43 answerable slots in those runs), both prompts got 40/43 right; G made 34/43 reproducible "
-      "versus 39/43 for E.", "caption")
-    p("<b>Reference answers.</b> Because the historical benchmark used a consolidated workbook, original "
-      "reviewer independence is unverified; in each held-out window, two human reviews agreed with "
-      "dual-source recomputation on all nine reference items.", "small")
-    p("<b>Shared arithmetic.</b> All six injected errors passed when V1 and V2 shared the faulty formula. "
-      "The separate exact-fraction balance check withheld all six errors and retained all six clean controls; "
-      "V2 continues to verify swap quotes.", "small")
+
+    p("<b>Table 4.</b> Each prompt had 48 scheduled slots (16 answerable slots repeated three times). "
+      "The totals include five answerable slots from two G runs that reached the token budget.", "caption")
+    template = formal["template"]
+    p(f"<b>Fixed-script baseline.</b> One pass on the six tasks reproduced all "
+      f"{template['reproducible_correct']}/{template['answerable']} answerable slots and correctly "
+      f"marked {template['justified_refusal']}/{template['unanswerable']} as unanswerable.", "small")
+    p("<b>Completed pairs.</b> In 16 completed pairs, both prompts got 40/43 answers right. "
+      "Correct and reproducible answers rose from 34/43 with G to 39/43 with E.", "small")
+    p("<b>Reference answers.</b> A consolidated workbook records the historical review, with reviewer independence unverified. In each held-out "
+      "window, two human reviews agreed with dual-source recomputation on all nine reference items.", "small")
+    p("<b>Shared arithmetic.</b> Both verifiers accepted all six injected errors when they shared the same "
+      "formula. The independent balance check blocked all six and retained all six clean controls.", "small")
 
 
     new_page("III. TECHNICAL SOLUTIONS &amp; DESIGN  /  SYSTEM ARCHITECTURE", "From recorded blocks to verified claims")
-    p("Curve 3pool holds DAI, USDC and USDT on Ethereum. For each target hour we archive the block "
-      "identifier, all three token balances and size-specific quote queries from two RPC providers "
-      "(Alchemy and dRPC). Off-chain, V2 checks structured numerical claims across both sources, "
-      "separate exact-fraction arithmetic checks covered balance-share and imbalance metrics (while V2 "
-      "continues to verify swap quotes), and publication enforces evidence-scope completeness.")
+
+    p("For each target hour, we archive the Ethereum block ID, three token balances and size-specific "
+      "contract quotes from Alchemy and dRPC. V2 checks structured numerical answers against both "
+      "captures, including the swap quotes. Separate exact-fraction arithmetic recomputes supported "
+      "balance and imbalance metrics. Publication requires citations covering the requested observations. To verify a sampled peak, that set includes "
+      "every eligible hour in the requested window.")
     flow.append(Workflow())
-    p("<b>Figure 1.</b> Both evaluation paths process the same saved reports. Baseline verification (4A) "
-      "withholds claims with missing evidence IDs; recovery (4B) triggers only on eligible "
-      "incomplete_attribution claims, completes missing citations on a copy and re-runs all checks.", "caption")
-    p("<b>On-chain registry contract.</b> In the local chain demo, the EvidenceRegistry smart contract "
-      "exposes <b>register</b> to anchor an evidence manifest hash and URI on-chain, along with "
-      "<b>exists</b> and <b>lookup</b> so any auditor can verify registration and match the stored hash "
-      "against the archived package. Off-chain source and arithmetic checks establish whether the "
-      "numerical claims themselves reproduce.")
-    p("Contract source and local deployment receipt: baseline/contracts/anchor.mjs and baseline/results/current_chain/anchor.json.", "small")
+    p("<b>Figure 1.</b> Both paths use the same saved reports. Path 4A withholds answers with incomplete "
+      "citations. Path 4B fills eligible citation gaps on a copy, then repeats source, arithmetic "
+      "and dependency checks before publication.", "caption")
+    p("<b>On-chain registry contract.</b> The local demo calls <b>register</b> to store the archive manifest "
+      "hash and URI. Auditors call <b>exists</b> to confirm registration and <b>lookup</b> to retrieve the record. "
+      "They compare the stored hash with the archived manifest to check integrity. Off-chain verification "
+      "checks whether the numerical answers reproduce.")
+    p("The contract is in baseline/contracts/EvidenceRegistry.sol. The demo uses baseline/contracts/anchor.mjs "
+      "and records the deployment in baseline/results/current_chain/anchor.json.", "small")
 
 
     new_page("III. TECHNICAL SOLUTIONS &amp; DESIGN  /  RISK AND COST", "When is verification worth the cost?")
-    p("Following the instructor's suggestions to weigh error loss against human review cost and test "
-      "lightweight routing models (including final-layer tuning), we replayed the 36 historical decisions "
-      "from Table 2 against two fixed baselines: using available model output directly, or verifying every case.")
-    p("Each routing policy estimates pre-verification error risk—using task type in the fixed rule, or "
-      "pre-verification evidence fields in the learned models—and picks the lowest expected-cost action:")
-    p("&bull; <b>Direct use:</b> estimated error probability times the decision's error loss.<br/>"
-      "&bull; <b>Verification:</b> checking cost, expected human-referral cost, and residual post-check error loss.<br/>"
-      "&bull; <b>Human review:</b> analyst review time plus expected loss from errors that survive review.", "small")
-    p("For example, the fixed rule assigns a 2% error risk and 15-unit loss to follow-up hour selection "
-      "(0.30 expected units for direct use), whereas a missed concentration alert carries a 200-unit loss, "
-      "justifying verification even at low error probability.", "small")
+
+    p("The instructor suggested weighing potential errors against the cost of intervention and testing a "
+      "lightweight routing model. We replayed the 36 decisions in Table 2, using direct release and "
+      "verification of every case as the two baselines.")
+    p("The fixed rule uses error rates set by task type. The learned policies estimate error risk from "
+      "fields available before verification. Each policy chooses the action with the lowest expected cost.")
+    p("&bull; <b>Direct use</b> incurs the expected loss from an incorrect decision.<br/>"
+      "&bull; <b>Verification</b> adds checking and expected review costs to remaining error loss.<br/>"
+      "&bull; <b>Human review</b> adds staff time to the expected loss from errors after review.", "small")
+    p("Direct use costs 0.30 expected units for a follow-up hour at 2% error risk. A proposed no-alert "
+      "at 5% error risk has an expected cost of 10 units with direct use and 3.45 units with verification.", "small")
     p("Does training a lightweight model lower that cost?", "h2")
-    p("We compared logistic regression, a frozen tabular encoder with a trained classification head, and "
-      "an encoder with its final layer and head tuned jointly. Each learned policy trained on one event "
-      "and was evaluated on the other, keeping repeated runs from the same event grouped together.")
+    p("We tested logistic regression, a frozen tabular encoder with a trained head, and an encoder "
+      "with its final layer and head tuned together. Each model trained on one event and was "
+      "evaluated on the other. Repeated runs from the same event stayed together.")
     labels = (
         ("raw", "Use available model output (baseline)"), ("verified", "Verify every case (baseline)"),
         ("rule", "Fixed risk-cost rule"), ("logistic", "Logistic regression"),
@@ -403,14 +408,16 @@ def build(root, output, edition):
         for key, label in labels for r in (policies[key],)
     ], [WIDTH-247, 82, 82, 83])
     p("<b>Table 5.</b> Referrals and automatic errors from the 36-decision replay (costs in modeled "
-      "scenario units). Defaults: 5 min per review at 1 unit/min, 0.2 units per verification, 2% residual "
+      "scenario units). The scenario assigns 5 min per review at 1 unit/min, 0.2 units per verification, 2% residual "
       "review error rate, 200 units per missed concentration alert, and 40 units per false alert. Routing "
       f'assumes {scenario["verification_referral_probability"]:.0%} of verified cases go to review and '
       f'{scenario["verification_fraction_errors_missed"]:.0%} of direct-use error loss remains after verification.',
       "caption")
-    p("The fixed rule and logistic regression each referred two cases (0.65 units/decision), while both "
-      "neural variants referred four (1.18 units/decision); none produced an observed automatic error. "
-      "Tuning the final encoder layer did not reduce modeled cost across these two events.")
+
+    p("The fixed rule and logistic regression each referred two cases at 0.65 units per decision. "
+      "The two neural variants each referred four at 1.18 units, so tuning the final layer yielded the "
+      "same modeled cost as training the head alone. The two training folds had one error in 18 cases "
+      "and zero errors in 17 cases, limiting what the models could learn about rare errors.")
     p("Under these assumptions, verifying every case breaks even against direct use once avoided error loss "
       f'reaches {replay["break_even_raw_to_verified"]["break_even_avoided_loss_perfect_review"]:.1f} units '
       f'(perfect review) or {replay["break_even_raw_to_verified"]["break_even_avoided_loss_configured_review"]:.1f} '
@@ -418,25 +425,24 @@ def build(root, output, edition):
 
 
     new_page("III. TECHNICAL SOLUTIONS &amp; DESIGN  /  EVIDENCE RECOVERY", "Completing citations reduced referrals")
-    p("Auditing withheld claims revealed that many had the right numerical answer but cited only a subset "
-      "of the required observations. We added a deterministic recovery step that fills missing citations "
-      "only for eligible claims and sends the updated copy back through all source, arithmetic and "
-      "dependency checks.")
+
+    p("An audit found correct answers that publication withheld because they cited too few observations. "
+      "We added a deterministic step that fills eligible gaps from the frozen archive and checks the "
+      "updated report against both sources, the arithmetic and the claim dependencies.")
     p("Worked example: a correct peak with incomplete evidence", "h2")
-    p(f"On {jdate}, report H02_G_1 identified the correct sampled peak at <b>{peak_hour} UTC</b> "
-      f"but cited only that single hour. Verifying a window maximum requires all {len(recovered_ids)} "
-      "eligible hourly observations, so the verifier withheld the peak and its dependent next-hour quote, "
-      "referring the follow-up decision to a human reviewer.")
-    p("Recovery populated the missing evidence IDs on a copy of the report and re-ran full verification. "
-      f"Both the peak and the {quote_hour} UTC quote of <b>{Decimal(quote['value']):.6f} USDT per USDC</b> "
-      "(for a 100,000 USDC input) passed, allowing the system to select the follow-up hour automatically.")
+    p(f"On {jdate}, H02_G_1 placed the sampled peak at <b>{peak_hour} UTC</b> with one citation. "
+      f"The window maximum requires all {len(recovered_ids)} eligible hourly observations. "
+      "The verifier withheld the peak and its dependent quote and referred the follow-up decision.")
+    p("Recovery added the missing evidence IDs to a copy and repeated the checks. The verified peak "
+      f"supported the {quote_hour} UTC quote of <b>{Decimal(quote['value']):.6f} USDT per USDC</b> "
+      "for a 100,000 USDC input. The system then selected the follow-up hour automatically.")
     table(["Check", "Cases", "Result"], [
         ["Historical claim replay", "36 scheduled model runs",
          f'{recovered_formal["total_recovered_correct"]} correct claims restored '
          f'({recovered_formal["direct_attribution_recoveries"]} with missing citations and '
          f'{recovered_formal["cascade_dependency_recoveries"]} dependent claims).'],
         ["Fault checks and controls", "56 cases to withhold and 34 clean controls",
-         f'{fault["total_fault_false_accepts"]} false accepts; all 34 clean controls passed.'],
+         f'{fault["total_fault_false_accepts"]} false accepts. All 34 clean controls passed.'],
     ], [122, 164, WIDTH-286])
     p("<b>Table 6.</b> Historical claim recovery and scripted fault-injection safety checks.", "caption")
     original_reviews = replay["baseline_decision_counts"]["deferred"]
@@ -444,26 +450,31 @@ def build(root, output, edition):
     p(f"On the same {historical['decisions']} historical decisions from Table 2, recovery cut referrals from "
       f"{original_reviews} to {recovered_reviews} with zero observed automatic errors in either path.", "small")
     p("Paired comparison across three held-out windows", "h2")
+
+    def automatic_error_comparison(base, recovered):
+        return pair(*(f"{r['auto_error']}/{r['auto_completed']}" for r in (base, recovered)))
+
     rows = []
     for day, result in summaries.items():
         base, rec = (result["arms"][a] for a in arms)
         rows.append([day, base["cases"], pair(base["to_human"], rec["to_human"]),
-                     pair(base["auto_error"], rec["auto_error"]),
+                     automatic_error_comparison(base, rec),
                      pair(base["published_correct_claims"], rec["published_correct_claims"])])
-    rows.append(["<b>Total</b>", n_cases, refs, pair(*(totals[a]["auto_error"] for a in arms)), pubs])
+    rows.append(["<b>Total</b>", n_cases, refs,
+                 automatic_error_comparison(totals["baseline"], totals["recovery"]), pubs])
     table(["Window", "Paired decisions", "Referrals", "Automatic errors", "Correct claims published"], rows,
           [102, 82, 83, 90, WIDTH-357])
-    p("<b>Table 7.</b> Paired comparison of verification alone vs. verification plus recovery (base -> +recovery) "
-      "on the same saved reports. Each window has 18 decisions (3 tasks x 2 prompts x 3 repetitions); "
-      "one report can contain multiple claims.", "caption")
+    p("<b>Table 7.</b> Full verification compared with full verification plus recovery on the same reports. "
+      "Each window uses 18 reports and yields six direction, six peak-hour and six alert decisions. Error rates "
+      "divide by automatic decisions. The last column counts individual published claims.", "caption")
     p("False alerts and correct automatic alerts", "h2")
     neg = alert["by_window"][jdate]["baseline"]
     ap = alert["pooled_decision_counts"]
-    p(f"Both paths produced <b>{neg['false_positives']}/{neg['reference_no_alert']}</b> false concentration "
-      "alerts in the June window (six repetitions of the sole negative reference task, with zero referrals). "
-      "Because October and January contained only true-alert reference cases, false-positive rates are "
-      f"unmeasured in those two windows; among their 12 reference alerts, correct automatic alerts rose "
-      f"from {ap['baseline']['true_positives']} to {ap['recovery']['true_positives']}.")
+
+    p(f"Both paths gave <b>{neg['false_positives']}/{neg['reference_no_alert']}</b> false alerts on six "
+      "repeats of June's single negative reference case. October and January contained 12 positive "
+      f"reference cases and zero negatives. Correct automatic alerts rose from {ap['baseline']['true_positives']} "
+      f"to {ap['recovery']['true_positives']} across those two windows.")
 
 
     new_page("III. TECHNICAL SOLUTIONS &amp; DESIGN  /  RESOURCES AND LIMITS", "API charges, review time and latency")
@@ -483,15 +494,14 @@ def build(root, output, edition):
          f'{sum(x["pairs"] for x in timing_rows)} paired measurements across {timing["rounds"]} timed rounds '
          "(covering local verification and publication)."],
     ], [108, 188, WIDTH-296])
-    p("<b>Table 8.</b> Both paths reuse the same billed reports. Because observed reviews carry no assumed "
-      "labor rate, minutes are reported directly without estimating net dollar savings.", "caption")
+
+    p("<b>Table 8.</b> Both paths use the same billed reports. The review times apply to the two observed "
+      "June referrals. Local timing covers verification and publication in October and January.", "caption")
     p("Limitations and scope of evidence", "h2")
-    p("This study covers one liquidity pool (Curve 3pool), three research decision types and one "
-      "report-generating model. Repeated runs share underlying event snapshots, limiting generalization "
-      "to unseen market regimes. Held-out testing validates citation recovery, whereas routing policies "
-      "were evaluated on the two development events. Finally, the benchmark verifies whether archived "
-      "reports support prescribed decisions and quotes; measuring live trading impact would require "
-      "execution, gas, fill and return data.")
+    p("The study covers one pool, three decision types and one report-generating model. Repeated runs "
+      "within a window reuse the same event data. The three held-out windows test citation recovery. "
+      "The routing strategies were evaluated on the two development events. A live trading study "
+      "would need actual fills, gas costs and returns.")
     p("Future work", "h2")
     p("Freeze the routing policy and test it on new market events—including multiple independent "
       "non-alert windows to bound false-positive rates—then benchmark it side-by-side against an "
@@ -499,31 +509,24 @@ def build(root, output, edition):
 
 
     new_page("IV. TOKENOMICS AND INCENTIVES", "Intentional no-token design")
-    p("This system deliberately issues no native token, as institutional risk teams require predictable "
-      "API and compute costs rather than token volatility or gas overhead. Instead, incentives align "
-      "through direct operational value—testing in a pilot whether verifiable reports reduce analyst "
-      "checking time and erroneous releases—with optional on-chain hash anchoring via EvidenceRegistry. "
-      "A standard self-hosted or SaaS model fits institutional procurement better than token-gated access.")
+
+    p("The system issues no native token. Teams can run the verifier themselves or pay for a hosted "
+      "service covering API and compute costs. The EvidenceRegistry provides optional evidence-hash "
+      "anchoring. The proposed pilot measures the service's value in review minutes and incorrect releases.")
     new_page("V. SOURCE CODE", "Public repository and testing instructions")
     p("Public repository: " + link("https://github.com/lowcurry/5017-group-project",
       "https://github.com/lowcurry/5017-group-project") + ".", "body")
-    p("The codebase is organized into three modular directories so every evaluation in this report "
-      "can be reproduced offline without API credentials:")
-    p("&bull; <b>baseline/:</b> dual-source RPC ingestion, V1/V2 verification, independent exact-fraction "
-      "balance checks, fault-injection suites and the local EvidenceRegistry smart contract.<br/>"
-      "&bull; <b>decision_cost/:</b> risk-cost scenario parameters, fixed rules, logistic regression and "
-      "tabular encoder cross-validation.<br/>"
-      "&bull; <b>audit/:</b> deterministic citation recovery, three-window held-out paired replay scripts "
-      "and reconciled billing, timing and latency logs.", "small")
-    p("<b>Testing and build instructions.</b> The root <b>README.md</b> in the repository provides "
-      "step-by-step instructions to reproduce all offline verification, routing and holdout checks "
-      "(Python 3.10+), as well as to compile, deploy and run unit tests for the local EvidenceRegistry "
-      "contract in a working copy of baseline/.")
-    eight_page_cutoff = len(flow)
-    p("The shortest verification requires Python 3.10 or later. From the repository root, run:", "body")
+
+    p("The repository contains the archived inputs, verification code and replay results. "
+      "Replay the saved reports locally with Python 3.10 or later.")
+    p("&bull; <b>baseline/experiments/formal_v1/</b> contains the prompt benchmark and its results.<br/>"
+      "&bull; <b>decision_cost/results/</b> contains routing costs, model timings and per-case outcomes.<br/>"
+      "&bull; <b>audit/holdout_validation/</b> contains the paired experiments, billing and timing logs.", "small")
+    p("<b>Testing and build instructions.</b> Run the command below from the repository root to reproduce "
+      "both publication paths for all 54 holdout reports. The root <b>README.md</b> lists the other offline checks "
+      "and shows how to compile, deploy and test EvidenceRegistry in a working copy of baseline/.")
     flow.append(Preformatted("python3 -B audit/holdout_validation/replay.py", STYLES["code"]))
-    p("The script prints one line per window ending in <b>18 paired publications reproduced</b>. "
-      "It rebuilds both publication paths for all 54 archived runs and checks them against saved outputs.")
+    eight_page_cutoff = len(flow)
     p("Build and test the local contract", "h2")
     p("In a working copy of baseline/, install locked dependencies with pnpm install --frozen-lockfile --ignore-scripts. "
       "Run pnpm run anchor to compile and deploy EvidenceRegistry to the in-memory chain, register the "
