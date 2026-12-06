@@ -466,7 +466,10 @@ def build(root, output, edition, chart_output=None):
       f"marked {template['justified_refusal']}/{template['unanswerable']} as unanswerable. In the three later "
       f"windows, the template used the predefined queries and published {template_delivery['correctly_published']}/"
       f"{template_delivery['answerable_claims']} correct claims across the repeated schedule. The decision "
-      f"rules obtained {template_delivery['correct']}/{template_delivery['scheduled_decisions']} correct decisions.", "small")
+      f"rules obtained {template_delivery['correct']}/{template_delivery['scheduled_decisions']} correct decisions. "
+      f"The template published both the peak hour and its quote in {template_quote['correct_peak_and_quote']}/"
+      f"{template_quote['scheduled_peak_decisions']} cases with zero model API calls. Local execution and "
+      "maintenance costs are unmeasured.", "small")
     p("<b>Completed pairs.</b> In 16 completed pairs, both prompts got 40/43 answers right. "
       "Correct and reproducible answers rose from 34/43 with G to 39/43 with E.", "small")
     p("<b>Reference answers.</b> A consolidated workbook records the historical review, with reviewer independence unverified. In each held-out "
@@ -660,26 +663,16 @@ def build(root, output, edition, chart_output=None):
          f'{row["referrals"]}/{decision_count}',
          f'{row["auto_errors"]}/{row["correct_auto_decisions"] + row["auto_errors"]}']
         for model, row in selected.items()
-    ] + [["Fixed-query template",
-          f'{template_delivery["correct_and_reproducible"]}/{claim_count}',
-          f'{template_delivery["correctly_published"]}/{claim_count}',
-          f'{template_delivery["correct"]}/{decision_count}',
-          f'{template_delivery.get("deferred", 0)}/{decision_count}',
-          f'{template_delivery.get("wrong", 0)}/{template_delivery["correct"] + template_delivery.get("wrong", 0)}']],
-          [105, 88, 82, 76, 62, WIDTH - 413])
-    p("<b>Table 10.</b> The model configurations completed 54 reports each. The fixed-query template "
-      "uses predefined queries. Reproducibility is scored before recovery. Other columns use the recovered "
-      "reports. Automatic errors are divided by decisions handled automatically.", "caption")
-    table(["Decision rule or deliverable", "DeepSeek<br/>V4.1 Flash", "Qwen<br/>3.8 Flash",
-           "Qwen<br/>3.8 Max", "GPT-6.2<br/>Sol", "Fixed-query<br/>template"], [
-        [label, *[f"{automatic[model][rule]}/{rule_totals[rule]}" for model in MODEL_NAMES],
-         f'{template_delivery["correct_by_rule"][rule]}/{rule_totals[rule]}']
+    ], [105, 88, 82, 76, 62, WIDTH - 413])
+    p("<b>Table 10.</b> The model configurations completed 54 reports each. Reproducibility is scored "
+      "before recovery. Other columns use the recovered reports. Automatic errors are divided by "
+      "decisions handled automatically.", "caption")
+    table(["Decision rule or deliverable", *MODEL_NAMES.values()], [
+        [label, *[f"{automatic[model][rule]}/{rule_totals[rule]}" for model in MODEL_NAMES]]
         for rule, label in decision_rules.items()
     ] + [["Peak hour and paired quote", *[
         f'{quote_delivery[model]["correct_peak_and_quote"]}/{quote_delivery[model]["scheduled_peak_decisions"]}'
-        for model in MODEL_NAMES],
-        f'{template_quote["correct_peak_and_quote"]}/{template_quote["scheduled_peak_decisions"]}']],
-          [123, 77, 73, 73, 71, WIDTH - 417])
+        for model in MODEL_NAMES]]], [124, 98, 90, 91, WIDTH - 403])
     p("<b>Table 11.</b> Correct automatic outcomes out of scheduled decisions. The last row requires "
       "publication of both the peak hour and the paired swap quote for the same 18 peak tasks. "
       "We score the published results against the frozen references.", "caption")
@@ -708,16 +701,12 @@ def build(root, output, edition, chart_output=None):
         cost_rows.append([MODEL_NAMES[model], f"{api:.4f}", selected[model]["referrals"], f"{regular_total:.2f}",
                           quote_referrals[model], f"{quote_total:.2f}"])
         costs_for_chart.append((MODEL_NAMES[model], regular_total, quote_total))
-    template_referrals = template_delivery.get("deferred", 0)
-    cost_rows.append(["Fixed-query template", "0.0000", template_referrals, "Unmeasured",
-                      template_referrals + template_quote["additional_referrals"], "Unmeasured"])
     table(["Workflow", "Estimated API cost (CNY)", "Original referrals", "Original total (CNY)",
            "Referrals with swap quote required", "Total when a swap quote is required (CNY)"],
           cost_rows, [104, 75, 63, 71, 81, WIDTH - 394])
     p("<b>Table 12.</b> Both totals cover all 54 scheduled decisions and combine estimated API expense "
       "with modeled review labor. The swap quote requirement applies to the 18 peak tasks. A missing "
-      "published peak or quote sends the decision to review. The fixed-query template makes zero model "
-      "API calls. Its local execution and maintenance costs are unmeasured.", "caption")
+      "published peak or quote sends the decision to review.", "caption")
     p(f"Sol's CNY {Decimal(gpt_costs['retained_report_api']):.4f} estimate covers the selected reports. "
       f"BeeHears debited {gpt_billing['campaign_debit_credits']} credits for the full campaign, including "
       f"probes and retries. At CNY {gpt_costs['per_credit']} per credit, that is approximately "
