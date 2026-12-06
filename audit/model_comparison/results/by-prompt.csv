@@ -1,0 +1,7 @@
+model,group,scheduled_reports,completed_reports,answerable_claims,raw_correct,raw_correct_reproducible,published_correct,published_incorrect,correct_auto_decisions,referrals,auto_errors,scheduled_decisions,false_alerts,automatic_negative_alerts,median_report_seconds,attempted_calls,known_usage_calls,unknown_usage_calls,input_tokens,cached_input_tokens,output_tokens,api_list_cny_known_usage,api_actual_cny,api_list_per_correct_release_cny,labor_estimate_cny,api_list_plus_labor_estimate_cny
+deepseek-flash,G,27,27,72,67,57,67,0,26,1,0,27,0,3,10.219,107,107,0,155481,122879,30856,0.15848358,,0.00236543,13.46353750,13.62202108
+deepseek-flash,E,27,27,72,67,66,67,0,26,1,0,27,0,3,10.2,109,109,0,243584,196978,33239,0.18350156,,0.00273883,13.46353750,13.64703906
+qwen3.8-flash,G,27,26,72,54,52,53,0,21,6,0,27,0,2,12.862,105,105,0,251961,155136,36133,0.19053270,,0.00359496,80.78122500,80.97175770
+qwen3.8-flash,E,27,25,72,59,59,59,0,23,4,0,27,0,3,13.346,107,107,0,262199,161792,37254,0.19709060,,0.00334052,53.85415000,54.05124060
+qwen3.8-max,G,27,27,72,54,50,54,0,27,0,0,27,0,3,31.095,106,106,0,182403,122368,42966,2.45074800,,0.04538422,0.00000000,2.45074800
+qwen3.8-max,E,27,27,72,58,58,58,0,27,0,0,27,0,3,31.869,102,102,0,180627,121472,45675,2.53636800,,0.04373048,0.00000000,2.53636800

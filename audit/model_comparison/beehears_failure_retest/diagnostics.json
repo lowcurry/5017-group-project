@@ -1,0 +1,112 @@
+{
+  "result": {
+    "scheduled": 3,
+    "captured": 3,
+    "completed": 3,
+    "correct_releases": 7,
+    "answerable": 9,
+    "cases": [
+      {
+        "window": "2023-10-23",
+        "run_id": "H02_E_3",
+        "repair_mode": "direct_report_schema",
+        "status": "completed",
+        "error": null,
+        "format_errors": [
+          {
+            "call_index": 1,
+            "code": "invalid_json",
+            "message": "Return one valid JSON action object.",
+            "response_sha256": "3ac561bbf5aee715894188a84b46a403c09849caff5511c2419dd3647d9ab9cd",
+            "response_characters": 627,
+            "response_id": "resp_b9b01facbef4b7a0e83054ef1d1191ec168248c8c41386f4"
+          }
+        ],
+        "requests": 5,
+        "answerable": 3,
+        "raw_correct": 2,
+        "correct_reproducible": 2,
+        "correct_releases": 2,
+        "incorrect_releases": 0,
+        "downstream_decisions": 2
+      },
+      {
+        "window": "2023-10-23",
+        "run_id": "H02_G_3",
+        "repair_mode": "legacy_with_added_input_reserve",
+        "status": "completed",
+        "error": null,
+        "format_errors": [],
+        "requests": 5,
+        "answerable": 3,
+        "raw_correct": 2,
+        "correct_reproducible": 2,
+        "correct_releases": 2,
+        "incorrect_releases": 0,
+        "downstream_decisions": 2
+      },
+      {
+        "window": "2024-01-11",
+        "run_id": "H01_G_2",
+        "repair_mode": "direct_report_schema",
+        "status": "completed",
+        "error": null,
+        "format_errors": [
+          {
+            "call_index": 1,
+            "code": "invalid_json",
+            "message": "Return one valid JSON action object.",
+            "response_sha256": "9ffa87cb1f6f9a114344ecd0f5d27dc91270a33ba42c5101188a8899583f7680",
+            "response_characters": 2637,
+            "response_id": "resp_9b9b7df9bc553b85fcd398fbca24aced7ccb749255a326e4"
+          }
+        ],
+        "requests": 5,
+        "answerable": 3,
+        "raw_correct": 3,
+        "correct_reproducible": 3,
+        "correct_releases": 3,
+        "incorrect_releases": 0,
+        "downstream_decisions": 0
+      }
+    ]
+  },
+  "input_reserve_comparison": [
+    {
+      "window": "2023-10-23",
+      "run_id": "H02_G_3",
+      "old_first_call_reserve": 13915,
+      "old_first_call_measured_input": 15596,
+      "new_first_call_reserve": 18011,
+      "new_first_call_measured_input": 1353
+    }
+  ],
+  "schema_probe": {
+    "status": "completed",
+    "model": "gpt-6.2-sol",
+    "response_id": "resp_eb8aa13ebffeb0d2a0730f20f64476253b96f020e1d044bd",
+    "strict_output_observed": true,
+    "input_tokens": 54,
+    "output_tokens": 14,
+    "cached_input_tokens": 0
+  },
+  "calls": {
+    "settled": 15
+  },
+  "answerable_slots_not_correct": [
+    {
+      "window": "2023-10-23",
+      "run_id": "H02_E_3",
+      "slot_id": "S3",
+      "state": "incorrect",
+      "replay_reason": "task_query_mismatch"
+    },
+    {
+      "window": "2023-10-23",
+      "run_id": "H02_G_3",
+      "slot_id": "S3",
+      "state": "over_refusal",
+      "replay_reason": "missing_or_duplicate_slot"
+    }
+  ]
+}

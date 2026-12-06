@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="495" height="119" preserveAspectRatio="xMinYMin meet" viewBox="0 0 495 119" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="495" height="119"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-119)" style="clip-path: url(#clip)">
+		<g transform="">
+			<path d="M 88,27 L 88,98 Z" style="stroke: rgb(86%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="85.776" y="16" style="font-family: Helvetica; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,32) scale(1,-1)">0</text>
+			<path d="M 159.75,27 L 159.75,98 Z" style="stroke: rgb(86%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="155.302" y="16" style="font-family: Helvetica; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,32) scale(1,-1)">40</text>
+			<path d="M 231.5,27 L 231.5,98 Z" style="stroke: rgb(86%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="227.052" y="16" style="font-family: Helvetica; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,32) scale(1,-1)">80</text>
+			<path d="M 303.25,27 L 303.25,98 Z" style="stroke: rgb(86%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="296.578" y="16" style="font-family: Helvetica; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,32) scale(1,-1)">120</text>
+			<path d="M 375,27 L 375,98 Z" style="stroke: rgb(86%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="368.328" y="16" style="font-family: Helvetica; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,32) scale(1,-1)">160</text>
+			<text x="172.588" y="3" style="font-family: Helvetica; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,6) scale(1,-1)">CNY per scheduled model cohort</text>
+			<rect x="88" y="107" width="8" height="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(10%,21%,36%); fill-rule: evenodd;"/>
+			<text x="100" y="107" style="font-family: Helvetica; font-size: 8px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,214) scale(1,-1)">List-price API</text>
+			<rect x="172" y="107" width="8" height="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(54%,66%,73%); fill-rule: evenodd;"/>
+			<text x="184" y="107" style="font-family: Helvetica; font-size: 8px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,214) scale(1,-1)">Estimated human review</text>
+			<text x="0" y="83" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,166) scale(1,-1)">DeepSeek Flash</text>
+			<rect x="88" y="80" width="0.6134358448749992" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(10%,21%,36%); fill-rule: evenodd;"/>
+			<rect x="88.613435844875" y="80" width="48.30044078124999" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(54%,66%,73%); fill-rule: evenodd;"/>
+			<text x="384" y="83" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,166) scale(1,-1)">27.27  |  134 releases</text>
+			<text x="0" y="59" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,118) scale(1,-1)">Qwen 3.8 Flash</text>
+			<rect x="88" y="56" width="0.6952992943750047" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(10%,21%,36%); fill-rule: evenodd;"/>
+			<rect x="88.695299294375" y="56" width="241.50220390625003" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(54%,66%,73%); fill-rule: evenodd;"/>
+			<text x="384" y="59" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,118) scale(1,-1)">135.02  |  112 releases</text>
+			<text x="0" y="35" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,70) scale(1,-1)">Qwen 3.8 Max</text>
+			<rect x="88" y="32" width="8.945639325000002" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(10%,21%,36%); fill-rule: evenodd;"/>
+			<text x="384" y="35" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,70) scale(1,-1)">4.99  |  112 releases</text>
+		</g>
+	</g>
+</svg>

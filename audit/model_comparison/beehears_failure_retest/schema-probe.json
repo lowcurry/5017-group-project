@@ -1,0 +1,9 @@
+{
+  "status": "completed",
+  "model": "gpt-6.2-sol",
+  "response_id": "resp_eb8aa13ebffeb0d2a0730f20f64476253b96f020e1d044bd",
+  "strict_output_observed": true,
+  "input_tokens": 54,
+  "output_tokens": 14,
+  "cached_input_tokens": 0
+}

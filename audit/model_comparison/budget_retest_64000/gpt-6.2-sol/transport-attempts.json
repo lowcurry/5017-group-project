@@ -1,0 +1,392 @@
+[
+  {
+    "task_id": "H01",
+    "group": "E",
+    "repetition": 3,
+    "run_id": "H01_E_3",
+    "window": "2024-01-11",
+    "model": "gpt-6.2-sol",
+    "origin": "live",
+    "status": "failed",
+    "error": "RuntimeError: BeeHears response stream ended before the usage record",
+    "report": {
+      "task_id": "H01",
+      "claims": [],
+      "answer": ""
+    },
+    "wall_seconds": 124.71906,
+    "calls": [
+      {
+        "input_upper_bound": 14265,
+        "output_cap": 2048,
+        "state": "settled",
+        "usage": {
+          "input_tokens": 1490,
+          "output_tokens": 183,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": null,
+          "total_tokens": 1673
+        },
+        "latency_seconds": 26.020295,
+        "response_id": "resp_854215420dd577dfb227685160ea62b03038d83f4509a703",
+        "model_observed": "gpt-6.2-sol",
+        "reasoning_tokens": 58,
+        "index": 1,
+        "finish_reason": "stop",
+        "system_fingerprint": null,
+        "provider_usage": {
+          "prompt_tokens": 1490,
+          "completion_tokens": 183,
+          "prompt_cache_hit_tokens": 0,
+          "reasoning_tokens": 58
+        }
+      },
+      {
+        "input_upper_bound": 15785,
+        "output_cap": 2048,
+        "state": "settled",
+        "usage": {
+          "input_tokens": 1632,
+          "output_tokens": 60,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": null,
+          "total_tokens": 1692
+        },
+        "latency_seconds": 23.122378,
+        "response_id": "resp_68536e73448c3b2485a6f7160cc51bce325a488aca34d33b",
+        "model_observed": "gpt-6.2-sol",
+        "reasoning_tokens": 0,
+        "index": 2,
+        "finish_reason": "stop",
+        "system_fingerprint": null,
+        "provider_usage": {
+          "prompt_tokens": 1632,
+          "completion_tokens": 60,
+          "prompt_cache_hit_tokens": 0,
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_upper_bound": 17704,
+        "output_cap": 2048,
+        "state": "settled",
+        "usage": {
+          "input_tokens": 1901,
+          "output_tokens": 301,
+          "cached_input_tokens": 1170,
+          "reasoning_tokens": null,
+          "total_tokens": 2202
+        },
+        "latency_seconds": 14.806872,
+        "response_id": "resp_99f02181aa6c01489de4482252b06bb2cb251a260c8904d4",
+        "model_observed": "gpt-6.2-sol",
+        "reasoning_tokens": 235,
+        "index": 3,
+        "finish_reason": "stop",
+        "system_fingerprint": null,
+        "provider_usage": {
+          "prompt_tokens": 1901,
+          "completion_tokens": 301,
+          "prompt_cache_hit_tokens": 1170,
+          "reasoning_tokens": 235
+        }
+      },
+      {
+        "input_upper_bound": 19607,
+        "output_cap": 2048,
+        "state": "unknown_usage",
+        "usage": null,
+        "latency_seconds": 60.761503,
+        "index": 4,
+        "response_id": null,
+        "model_observed": null,
+        "finish_reason": null,
+        "system_fingerprint": null,
+        "provider_usage": null
+      }
+    ],
+    "tool_budget_rejections": 0,
+    "protocol": "legacy",
+    "format_errors": []
+  },
+  {
+    "task_id": "H02",
+    "group": "E",
+    "repetition": 2,
+    "run_id": "H02_E_2",
+    "window": "2023-06-15",
+    "model": "gpt-6.2-sol",
+    "origin": "live",
+    "status": "failed",
+    "error": "RuntimeError: BeeHears transport failure; usage unknown",
+    "report": {
+      "task_id": "H02",
+      "claims": [],
+      "answer": ""
+    },
+    "wall_seconds": 33.340642,
+    "calls": [
+      {
+        "input_upper_bound": 14249,
+        "output_cap": 2048,
+        "state": "settled",
+        "usage": {
+          "input_tokens": 1469,
+          "output_tokens": 1272,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": null,
+          "total_tokens": 2741
+        },
+        "latency_seconds": 28.327633,
+        "response_id": "resp_c321941078477cda7c5b8832bbb08d9aa015e278103364b2",
+        "model_observed": "gpt-6.2-sol",
+        "reasoning_tokens": 384,
+        "index": 1,
+        "finish_reason": "stop",
+        "system_fingerprint": null,
+        "provider_usage": {
+          "prompt_tokens": 1469,
+          "completion_tokens": 1272,
+          "prompt_cache_hit_tokens": 0,
+          "reasoning_tokens": 384
+        }
+      },
+      {
+        "input_upper_bound": 18539,
+        "output_cap": 2048,
+        "state": "unknown_usage",
+        "usage": null,
+        "latency_seconds": 5.011902,
+        "index": 2,
+        "response_id": null,
+        "model_observed": null,
+        "finish_reason": null,
+        "system_fingerprint": null,
+        "provider_usage": null
+      }
+    ],
+    "tool_budget_rejections": 0,
+    "protocol": "legacy",
+    "format_errors": []
+  },
+  {
+    "task_id": "H03",
+    "group": "E",
+    "repetition": 2,
+    "run_id": "H03_E_2",
+    "window": "2023-10-23",
+    "model": "gpt-6.2-sol",
+    "origin": "live",
+    "status": "failed",
+    "error": "RuntimeError: BeeHears transport failure; usage unknown",
+    "report": {
+      "task_id": "H03",
+      "claims": [],
+      "answer": ""
+    },
+    "wall_seconds": 48.88911,
+    "calls": [
+      {
+        "input_upper_bound": 14334,
+        "output_cap": 2048,
+        "state": "settled",
+        "usage": {
+          "input_tokens": 1507,
+          "output_tokens": 1992,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": null,
+          "total_tokens": 3499
+        },
+        "latency_seconds": 43.876024,
+        "response_id": "resp_87b1b658c073d24a9de97642087b6ed38bad50a544c471a3",
+        "model_observed": "gpt-6.2-sol",
+        "reasoning_tokens": 474,
+        "index": 1,
+        "finish_reason": "stop",
+        "system_fingerprint": null,
+        "provider_usage": {
+          "prompt_tokens": 1507,
+          "completion_tokens": 1992,
+          "prompt_cache_hit_tokens": 0,
+          "reasoning_tokens": 474
+        }
+      },
+      {
+        "input_upper_bound": 21047,
+        "output_cap": 2048,
+        "state": "unknown_usage",
+        "usage": null,
+        "latency_seconds": 5.011488,
+        "index": 2,
+        "response_id": null,
+        "model_observed": null,
+        "finish_reason": null,
+        "system_fingerprint": null,
+        "provider_usage": null
+      }
+    ],
+    "tool_budget_rejections": 0,
+    "protocol": "legacy",
+    "format_errors": []
+  },
+  {
+    "task_id": "H02",
+    "group": "E",
+    "repetition": 3,
+    "run_id": "H02_E_3",
+    "window": "2023-10-23",
+    "model": "gpt-6.2-sol",
+    "origin": "live",
+    "status": "failed",
+    "error": "KeyError: 'input_tokens'",
+    "report": {
+      "task_id": "H02",
+      "claims": [],
+      "answer": ""
+    },
+    "wall_seconds": 111.460396,
+    "calls": [
+      {
+        "input_upper_bound": 14249,
+        "output_cap": 2048,
+        "state": "settled",
+        "usage": {
+          "input_tokens": 1469,
+          "output_tokens": 189,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": null,
+          "total_tokens": 1658
+        },
+        "latency_seconds": 32.781639,
+        "response_id": "resp_9ff3399133d83baab0ff42e3560203be568e5e6178e4a794",
+        "model_observed": "gpt-6.2-sol",
+        "reasoning_tokens": 64,
+        "index": 1,
+        "finish_reason": "stop",
+        "system_fingerprint": null,
+        "provider_usage": {
+          "prompt_tokens": 1469,
+          "completion_tokens": 189,
+          "prompt_cache_hit_tokens": 0,
+          "reasoning_tokens": 64
+        }
+      },
+      {
+        "input_upper_bound": 15775,
+        "output_cap": 2048,
+        "state": "settled",
+        "usage": {
+          "input_tokens": 1611,
+          "output_tokens": 78,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": null,
+          "total_tokens": 1689
+        },
+        "latency_seconds": 25.278904,
+        "response_id": "resp_46c93c5868ddca436eb4303df84107b56018bb41ec6a121d",
+        "model_observed": "gpt-6.2-sol",
+        "reasoning_tokens": 16,
+        "index": 2,
+        "finish_reason": "stop",
+        "system_fingerprint": null,
+        "provider_usage": {
+          "prompt_tokens": 1611,
+          "completion_tokens": 78,
+          "prompt_cache_hit_tokens": 0,
+          "reasoning_tokens": 16
+        }
+      },
+      {
+        "input_upper_bound": 17351,
+        "output_cap": 2048,
+        "state": "settled",
+        "usage": {
+          "input_tokens": 1775,
+          "output_tokens": 147,
+          "cached_input_tokens": 1280,
+          "reasoning_tokens": null,
+          "total_tokens": 1922
+        },
+        "latency_seconds": 12.939859,
+        "response_id": "resp_9313e7ca4625dba1abe87d4b40309488107f21f2191d36b1",
+        "model_observed": "gpt-6.2-sol",
+        "reasoning_tokens": 28,
+        "index": 3,
+        "finish_reason": "stop",
+        "system_fingerprint": null,
+        "provider_usage": {
+          "prompt_tokens": 1775,
+          "completion_tokens": 147,
+          "prompt_cache_hit_tokens": 1280,
+          "reasoning_tokens": 28
+        }
+      },
+      {
+        "input_upper_bound": 18849,
+        "output_cap": 2048,
+        "state": "settled",
+        "usage": {
+          "input_tokens": 1911,
+          "output_tokens": 68,
+          "cached_input_tokens": 1536,
+          "reasoning_tokens": null,
+          "total_tokens": 1979
+        },
+        "latency_seconds": 13.107515,
+        "response_id": "resp_e49f7fb6067e8ed6f8be0796a26449d394c38bad1506d6d7",
+        "model_observed": "gpt-6.2-sol",
+        "reasoning_tokens": 9,
+        "index": 4,
+        "finish_reason": "stop",
+        "system_fingerprint": null,
+        "provider_usage": {
+          "prompt_tokens": 1911,
+          "completion_tokens": 68,
+          "prompt_cache_hit_tokens": 1536,
+          "reasoning_tokens": 9
+        }
+      },
+      {
+        "input_upper_bound": 21489,
+        "output_cap": 2048,
+        "state": "settled",
+        "usage": {
+          "input_tokens": 2507,
+          "output_tokens": 243,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": null,
+          "total_tokens": 2750
+        },
+        "latency_seconds": 16.470156,
+        "response_id": "resp_98d61967ea5f3b22eb2c8b0ae343f7cb617363289496f9f4",
+        "model_observed": "gpt-6.2-sol",
+        "reasoning_tokens": 174,
+        "index": 5,
+        "finish_reason": "stop",
+        "system_fingerprint": null,
+        "provider_usage": {
+          "prompt_tokens": 2507,
+          "completion_tokens": 243,
+          "prompt_cache_hit_tokens": 0,
+          "reasoning_tokens": 174
+        }
+      },
+      {
+        "input_upper_bound": 23398,
+        "output_cap": 2048,
+        "state": "unknown_usage",
+        "usage": null,
+        "latency_seconds": 10.865733,
+        "index": 6,
+        "response_id": null,
+        "model_observed": null,
+        "finish_reason": null,
+        "system_fingerprint": null,
+        "provider_usage": null
+      }
+    ],
+    "tool_budget_rejections": 0,
+    "protocol": "legacy",
+    "format_errors": []
+  }
+]

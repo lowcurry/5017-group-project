@@ -1,0 +1,3 @@
+model,group,scheduled_reports,completed_reports,answerable_claims,raw_correct,raw_correct_reproducible,published_correct,published_incorrect,correct_auto_decisions,referrals,auto_errors,scheduled_decisions,false_alerts,automatic_negative_alerts,median_report_seconds,attempted_calls,known_usage_calls,unknown_usage_calls,input_tokens,cached_input_tokens,output_tokens,api_list_cny_known_usage,api_actual_cny,api_list_per_correct_release_cny,labor_estimate_cny,api_list_plus_labor_estimate_cny
+qwen3.8-flash,G,27,27,72,51,43,44,0,14,13,0,27,0,1,10.788,112,112,0,297469,195072,34756,0.19526600,,0.00443786,175.02598750,175.22125350
+qwen3.8-flash,E,27,27,72,64,64,64,0,27,0,0,27,0,3,12.533,105,105,0,188114,111616,40712,0.18228240,,0.00284816,0.00000000,0.18228240

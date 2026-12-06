@@ -1,0 +1,13 @@
+{
+  "unit": "BeeHears platform credits",
+  "route": "GPT - Codex 0.1x standard",
+  "rates_per_million": {
+    "input": "0.20",
+    "cached_input": "0.01",
+    "output": "1.00"
+  },
+  "ceiling": "0.82",
+  "known_usage_estimate": "0.17274847",
+  "reserved_for_unknown_usage": "0",
+  "stop_reason": null
+}

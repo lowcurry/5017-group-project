@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="495" height="76" preserveAspectRatio="xMinYMin meet" viewBox="0 0 495 76" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="495" height="76"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-76)" style="clip-path: url(#clip)">
+		<g transform="">
+			<path d="M 92,26 L 92,75 Z" style="stroke: rgb(86%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="89.776" y="15" style="font-family: Helvetica; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,30) scale(1,-1)">0</text>
+			<path d="M 161.5,26 L 161.5,75 Z" style="stroke: rgb(86%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="157.052" y="15" style="font-family: Helvetica; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,30) scale(1,-1)">50</text>
+			<path d="M 231,26 L 231,75 Z" style="stroke: rgb(86%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="224.328" y="15" style="font-family: Helvetica; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,30) scale(1,-1)">100</text>
+			<path d="M 300.5,26 L 300.5,75 Z" style="stroke: rgb(86%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="293.828" y="15" style="font-family: Helvetica; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,30) scale(1,-1)">150</text>
+			<path d="M 370,26 L 370,75 Z" style="stroke: rgb(86%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="363.328" y="15" style="font-family: Helvetica; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,30) scale(1,-1)">200</text>
+			<text x="148.088" y="3" style="font-family: Helvetica; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,6) scale(1,-1)">Estimated review labor (CNY per 54 decisions)</text>
+			<text x="0" y="58" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,116) scale(1,-1)">Qwen 3.8 Flash</text>
+			<rect x="92" y="55" width="243.28612262499996" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(54%,66%,73%); fill-rule: evenodd;"/>
+			<text x="379" y="58" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,116) scale(1,-1)">175.03  |  13 referrals</text>
+			<text x="0" y="34" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,68) scale(1,-1)">GPT-6.2 Sol</text>
+			<rect x="92" y="31" width="37.42863424999999" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(54%,66%,73%); fill-rule: evenodd;"/>
+			<text x="379" y="34" style="font-family: Helvetica; font-size: 8.5px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,68) scale(1,-1)">26.93  |  2 referrals</text>
+		</g>
+	</g>
+</svg>

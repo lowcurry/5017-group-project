@@ -1,0 +1,7 @@
+model,window,path,scheduled_reports,completed_reports,answerable_claims,raw_correct,raw_correct_reproducible,published_correct,published_incorrect,correct_auto_decisions,referrals,auto_errors,scheduled_decisions,false_alerts,automatic_negative_alerts,median_report_seconds,attempted_calls,known_usage_calls,unknown_usage_calls,input_tokens,cached_input_tokens,output_tokens,api_list_cny_known_usage,api_actual_cny,api_list_per_correct_release_cny,labor_estimate_cny,api_list_plus_labor_estimate_cny
+gpt-6.2-sol,2023-06-15,verification,18,18,48,48,48,48,0,18,0,0,18,0,6,35.474,66,66,0,448728,271898,20532,,,,0.00000000,
+gpt-6.2-sol,2023-06-15,recovery,18,18,48,48,48,48,0,18,0,0,18,0,6,35.474,66,66,0,448728,271898,20532,,,,0.00000000,
+gpt-6.2-sol,2023-10-23,verification,18,17,48,45,45,45,0,18,0,0,18,0,0,32.02,66,66,0,449587,275402,19514,,,,0.00000000,
+gpt-6.2-sol,2023-10-23,recovery,18,17,48,45,45,45,0,18,0,0,18,0,0,32.02,66,66,0,449587,275402,19514,,,,0.00000000,
+gpt-6.2-sol,2024-01-11,verification,18,16,48,42,42,42,0,18,0,0,18,0,0,29.418,66,66,0,449056,272267,18946,,,,0.00000000,
+gpt-6.2-sol,2024-01-11,recovery,18,16,48,42,42,42,0,18,0,0,18,0,0,29.418,66,66,0,449056,272267,18946,,,,0.00000000,

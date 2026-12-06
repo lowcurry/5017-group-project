@@ -1,0 +1,193 @@
+{
+  "task_id": "H01",
+  "group": "G",
+  "repetition": 2,
+  "run_id": "H01_G_2",
+  "window": "2024-01-11",
+  "model": "gpt-6.2-sol",
+  "origin": "live",
+  "status": "completed",
+  "error": null,
+  "report": {
+    "task_id": "H01",
+    "answer": "以协调世界时二〇二四年一月十一日二时为目标，三项结果均取自同一链上快照，实际观测比目标早一秒。按各代币精度换算池内余额后，DAI 占三币名义余额总和的约 39.169845%。沿 USDC 兑 USDT 的方向，输入一千枚 USDC 时，每枚输入对应 0.999675549 枚 USDT。以一千枚输入的单位报价为基准，输入增至十万枚时，单位报价下降约 0.01076349 个基点。",
+    "claims": [
+      {
+        "claim_id": "H01_S1",
+        "slot_id": "S1",
+        "query": {
+          "metric": "share_pct",
+          "operation": "last",
+          "start": "2024-01-11T02:00:00Z",
+          "end": "2024-01-11T02:00:00Z",
+          "coin": "DAI"
+        },
+        "value": "39.169845376204093944641111039937673244929110780396433989844812088759407579197655",
+        "unit": "percent",
+        "status": "supported",
+        "explanation": "按各代币的精度换算池内余额，再以 DAI 余额除以三币余额总和并乘以 100。",
+        "depends_on": [],
+        "evidence_ids": [
+          "E_UTC_20240111T020000Z"
+        ],
+        "formula_version": "3pool-erc20-balanceOf-20261102",
+        "dataset_sha256": "7aa06d0460cbf56d6c984bd9a9751b366c24290cbdcaf446067d1d385b2f17f3",
+        "target_timestamp_utc": "2024-01-11T02:00:00Z"
+      },
+      {
+        "claim_id": "H01_S2",
+        "slot_id": "S2",
+        "query": {
+          "metric": "quote_rate",
+          "operation": "last",
+          "start": "2024-01-11T02:00:00Z",
+          "end": "2024-01-11T02:00:00Z",
+          "direction": "USDC_USDT",
+          "size": 1000
+        },
+        "value": "0.999675549",
+        "unit": "USDT/USDC",
+        "status": "supported",
+        "explanation": "将报价的 USDT 输出量除以 1000 USDC 输入量。",
+        "depends_on": [],
+        "evidence_ids": [
+          "E_UTC_20240111T020000Z"
+        ],
+        "formula_version": "3pool-erc20-balanceOf-20261102",
+        "dataset_sha256": "7aa06d0460cbf56d6c984bd9a9751b366c24290cbdcaf446067d1d385b2f17f3",
+        "target_timestamp_utc": "2024-01-11T02:00:00Z"
+      },
+      {
+        "claim_id": "H01_S3",
+        "slot_id": "S3",
+        "query": {
+          "metric": "size_sensitivity_bps",
+          "operation": "last",
+          "start": "2024-01-11T02:00:00Z",
+          "end": "2024-01-11T02:00:00Z",
+          "direction": "USDC_USDT",
+          "size": 100000
+        },
+        "value": "0.010763492225816158278369575287071465624093202663697439297877635696779455791210914",
+        "unit": "basis_points",
+        "status": "supported",
+        "explanation": "以同点同方向的 1000 USDC 单位报价为基准，计算 100000 USDC 单位报价的相对降幅，并换算为基点。",
+        "depends_on": [
+          "S2"
+        ],
+        "evidence_ids": [
+          "E_UTC_20240111T020000Z"
+        ],
+        "formula_version": "3pool-erc20-balanceOf-20261102",
+        "dataset_sha256": "7aa06d0460cbf56d6c984bd9a9751b366c24290cbdcaf446067d1d385b2f17f3",
+        "target_timestamp_utc": "2024-01-11T02:00:00Z"
+      }
+    ]
+  },
+  "wall_seconds": 34.460619,
+  "calls": [
+    {
+      "input_upper_bound": 13931,
+      "output_cap": 2048,
+      "state": "settled",
+      "usage": {
+        "input_tokens": 6355,
+        "output_tokens": 60,
+        "cached_input_tokens": 4516,
+        "reasoning_tokens": null,
+        "total_tokens": 6415
+      },
+      "latency_seconds": 6.396969,
+      "response_id": "resp_0b1fef3ef33fc790016b140a379da487d0b10e2ed4fc5fa9ca",
+      "model_observed": "gpt-6.2-sol",
+      "reasoning_tokens": 0,
+      "index": 1,
+      "finish_reason": "stop",
+      "system_fingerprint": null,
+      "provider_usage": {
+        "prompt_tokens": 6355,
+        "completion_tokens": 60,
+        "prompt_cache_hit_tokens": 4516,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "input_upper_bound": 15849,
+      "output_cap": 2048,
+      "state": "settled",
+      "usage": {
+        "input_tokens": 6650,
+        "output_tokens": 67,
+        "cached_input_tokens": 3779,
+        "reasoning_tokens": null,
+        "total_tokens": 6717
+      },
+      "latency_seconds": 6.06274,
+      "response_id": "resp_081784aa2f5e2bd3016b140a3e174887d0902fbf7c6a7e8131",
+      "model_observed": "gpt-6.2-sol",
+      "reasoning_tokens": 0,
+      "index": 2,
+      "finish_reason": "stop",
+      "system_fingerprint": null,
+      "provider_usage": {
+        "prompt_tokens": 6650,
+        "completion_tokens": 67,
+        "prompt_cache_hit_tokens": 3779,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "input_upper_bound": 17751,
+      "output_cap": 2048,
+      "state": "settled",
+      "usage": {
+        "input_tokens": 6940,
+        "output_tokens": 70,
+        "cached_input_tokens": 4516,
+        "reasoning_tokens": null,
+        "total_tokens": 7010
+      },
+      "latency_seconds": 4.847659,
+      "response_id": "resp_082c4e026efee3eb016b140a42d6b087d2bad6267adff74801",
+      "model_observed": "gpt-6.2-sol",
+      "reasoning_tokens": 0,
+      "index": 3,
+      "finish_reason": "stop",
+      "system_fingerprint": null,
+      "provider_usage": {
+        "prompt_tokens": 6940,
+        "completion_tokens": 70,
+        "prompt_cache_hit_tokens": 4516,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "input_upper_bound": 19752,
+      "output_cap": 2048,
+      "state": "settled",
+      "usage": {
+        "input_tokens": 7258,
+        "output_tokens": 894,
+        "cached_input_tokens": 5069,
+        "reasoning_tokens": null,
+        "total_tokens": 8152
+      },
+      "latency_seconds": 17.139675,
+      "response_id": "resp_052eaf3f45187934016b140a4858e887d09874001efa6381d5",
+      "model_observed": "gpt-6.2-sol",
+      "reasoning_tokens": 0,
+      "index": 4,
+      "finish_reason": "stop",
+      "system_fingerprint": null,
+      "provider_usage": {
+        "prompt_tokens": 7258,
+        "completion_tokens": 894,
+        "prompt_cache_hit_tokens": 5069,
+        "reasoning_tokens": 0
+      }
+    }
+  ],
+  "tool_budget_rejections": 0,
+  "protocol": "legacy",
+  "format_errors": []
+}

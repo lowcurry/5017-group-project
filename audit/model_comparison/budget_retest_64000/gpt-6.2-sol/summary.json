@@ -1,0 +1,109 @@
+{
+  "models": {
+    "gpt-6.2-sol": {
+      "origin": "live",
+      "run_failures": {
+        "RuntimeError: BeeHears transport failure; usage unknown": 1,
+        "RuntimeError: Observed input bound or output cap violation": 5
+      },
+      "billing_source": null,
+      "verification": {
+        "scheduled_reports": 54,
+        "completed_reports": 48,
+        "answerable_claims": 144,
+        "raw_correct": 118,
+        "raw_correct_reproducible": 116,
+        "published_correct": 114,
+        "published_incorrect": 0,
+        "correct_auto_decisions": 43,
+        "referrals": 11,
+        "auto_errors": 0,
+        "scheduled_decisions": 54,
+        "false_alerts": 0,
+        "automatic_negative_alerts": 4,
+        "median_report_seconds": 50.997,
+        "attempted_calls": 216,
+        "known_usage_calls": 215,
+        "unknown_usage_calls": 1,
+        "input_tokens": 441084,
+        "cached_input_tokens": 98226,
+        "output_tokens": 91533,
+        "api_list_cny_known_usage": null,
+        "api_actual_cny": null,
+        "api_list_per_correct_release_cny": null,
+        "labor_estimate_cny": "148.09891250",
+        "api_list_plus_labor_estimate_cny": null
+      },
+      "recovery": {
+        "scheduled_reports": 54,
+        "completed_reports": 48,
+        "answerable_claims": 144,
+        "raw_correct": 118,
+        "raw_correct_reproducible": 116,
+        "published_correct": 117,
+        "published_incorrect": 0,
+        "correct_auto_decisions": 45,
+        "referrals": 9,
+        "auto_errors": 0,
+        "scheduled_decisions": 54,
+        "false_alerts": 0,
+        "automatic_negative_alerts": 5,
+        "median_report_seconds": 50.997,
+        "attempted_calls": 216,
+        "known_usage_calls": 215,
+        "unknown_usage_calls": 1,
+        "input_tokens": 441084,
+        "cached_input_tokens": 98226,
+        "output_tokens": 91533,
+        "api_list_cny_known_usage": null,
+        "api_actual_cny": null,
+        "api_list_per_correct_release_cny": null,
+        "labor_estimate_cny": "121.17183750",
+        "api_list_plus_labor_estimate_cny": null
+      }
+    }
+  },
+  "windows": [
+    "2023-06-15",
+    "2023-10-23",
+    "2024-01-11"
+  ],
+  "run_count": 54,
+  "cost_basis": {
+    "currency": "CNY",
+    "reference_date": "2026-12-04",
+    "labor_hkd_per_hour": "125",
+    "cny_per_hkd": "0.85596",
+    "fx_source": "https://www.chinamoney.com.cn/english/bmkcpr/index.html?tab=2",
+    "api_tariffs_cny_per_million_tokens": {
+      "deepseek-flash": {
+        "input": "1",
+        "cached_input": "0.02",
+        "output": "4",
+        "basis": "Official off-peak (Saturday)",
+        "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+      },
+      "qwen3.8-flash": {
+        "input": "0.8",
+        "cached_input": "0.1",
+        "output": "2.7",
+        "basis": "Bailian Beijing on-demand list, implicit cache",
+        "source": "https://help.aliyun.com/zh/model-studio/qwen3-8-flash"
+      },
+      "qwen3.8-max": {
+        "input": "12",
+        "cached_input": "1.5",
+        "output": "36",
+        "basis": "Bailian Beijing on-demand list, implicit cache",
+        "source": "https://help.aliyun.com/zh/model-studio/qwen3-8-max"
+      }
+    }
+  },
+  "labor_cny_per_hour": "106.99500",
+  "seconds_per_referral_assumed": "453.0",
+  "observed_review_count": 2,
+  "observed_review_seconds": "906.0",
+  "estimated_cny_per_referral": "13.46353750",
+  "observed_time_valued_cny": "26.92707500",
+  "scope": "Frozen structured claims and downstream decisions. Free-form prose was not re-annotated."
+}

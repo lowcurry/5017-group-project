@@ -1,0 +1,218 @@
+{
+  "scheduled_reports": 54,
+  "captured_reports": 54,
+  "completed_reports": 51,
+  "calls": {
+    "attempted": 198,
+    "known": 198,
+    "input_tokens": 1347371,
+    "cached_input_tokens": 819567,
+    "output_tokens": 58992,
+    "known_reasoning": 198,
+    "reasoning_tokens": 0
+  },
+  "formal_budget": {
+    "unit": "BeeHears platform credits",
+    "route": "GPT - Codex 0.1x standard",
+    "rates_per_million": {
+      "input": "0.20",
+      "cached_input": "0.01",
+      "output": "1.00"
+    },
+    "ceiling": "0.82",
+    "known_usage_estimate": "0.17274847",
+    "reserved_for_unknown_usage": "0",
+    "stop_reason": null
+  },
+  "errors": {
+    "BudgetExceeded: Prepaid input_tokens limit": 3
+  },
+  "pilot": {
+    "cases": [
+      {
+        "window": "2023-06-15",
+        "run_id": "H01_G_1"
+      },
+      {
+        "window": "2023-06-15",
+        "run_id": "H02_E_1"
+      },
+      {
+        "window": "2023-10-23",
+        "run_id": "H02_G_1"
+      },
+      {
+        "window": "2023-10-23",
+        "run_id": "H03_E_1"
+      },
+      {
+        "window": "2024-01-11",
+        "run_id": "H03_G_1"
+      },
+      {
+        "window": "2024-01-11",
+        "run_id": "H01_E_1"
+      }
+    ],
+    "attempted": 6,
+    "completed": 5,
+    "answerable": 16,
+    "raw_correct": 13,
+    "correct_releases": 13,
+    "credit_estimate": "0.01917165",
+    "projected_full_credits": "0.17254485"
+  },
+  "connectivity": {
+    "first_transport": "non-streaming Responses",
+    "attempted_reports": 3,
+    "completed_reports": 0,
+    "known_usage_estimate": "0.00109791",
+    "reserved_for_unknown_usage": "0.0107962",
+    "separate_streaming_probe": {
+      "input_tokens": 5431,
+      "cached_input_tokens": 3779,
+      "output_tokens": 12,
+      "known_usage_estimate": "0.00038019"
+    }
+  },
+  "scored": {
+    "scheduled_reports": 54,
+    "completed_reports": 51,
+    "answerable_claims": 144,
+    "raw_correct": 135,
+    "raw_correct_reproducible": 135,
+    "published_correct": 135,
+    "published_incorrect": 0,
+    "correct_auto_decisions": 54,
+    "referrals": 0,
+    "auto_errors": 0,
+    "scheduled_decisions": 54,
+    "false_alerts": 0,
+    "automatic_negative_alerts": 6,
+    "median_report_seconds": 33.0,
+    "attempted_calls": 198,
+    "known_usage_calls": 198,
+    "unknown_usage_calls": 0,
+    "input_tokens": 1347371,
+    "cached_input_tokens": 819567,
+    "output_tokens": 58992,
+    "api_list_cny_known_usage": null,
+    "api_actual_cny": null,
+    "api_list_per_correct_release_cny": null,
+    "labor_estimate_cny": "0.00000000",
+    "api_list_plus_labor_estimate_cny": null
+  },
+  "other_models": {
+    "deepseek-flash": {
+      "scheduled_reports": 54,
+      "completed_reports": 54,
+      "answerable_claims": 144,
+      "raw_correct": 134,
+      "raw_correct_reproducible": 123,
+      "published_correct": 134,
+      "published_incorrect": 0,
+      "correct_auto_decisions": 52,
+      "referrals": 2,
+      "auto_errors": 0,
+      "scheduled_decisions": 54,
+      "false_alerts": 0,
+      "automatic_negative_alerts": 6,
+      "median_report_seconds": 10.21,
+      "attempted_calls": 216,
+      "known_usage_calls": 216,
+      "unknown_usage_calls": 0,
+      "input_tokens": 399065,
+      "cached_input_tokens": 319857,
+      "output_tokens": 64095,
+      "api_list_cny_known_usage": "0.34198514",
+      "api_actual_cny": null,
+      "api_list_per_correct_release_cny": "0.00255213",
+      "labor_estimate_cny": "26.92707500",
+      "api_list_plus_labor_estimate_cny": "27.26906014"
+    },
+    "qwen3.8-flash": {
+      "scheduled_reports": 54,
+      "completed_reports": 51,
+      "answerable_claims": 144,
+      "raw_correct": 113,
+      "raw_correct_reproducible": 111,
+      "published_correct": 112,
+      "published_incorrect": 0,
+      "correct_auto_decisions": 44,
+      "referrals": 10,
+      "auto_errors": 0,
+      "scheduled_decisions": 54,
+      "false_alerts": 0,
+      "automatic_negative_alerts": 5,
+      "median_report_seconds": 13.051,
+      "attempted_calls": 212,
+      "known_usage_calls": 212,
+      "unknown_usage_calls": 0,
+      "input_tokens": 514160,
+      "cached_input_tokens": 316928,
+      "output_tokens": 73387,
+      "api_list_cny_known_usage": "0.38762330",
+      "api_actual_cny": null,
+      "api_list_per_correct_release_cny": "0.00346092",
+      "labor_estimate_cny": "134.63537500",
+      "api_list_plus_labor_estimate_cny": "135.02299830"
+    },
+    "qwen3.8-max": {
+      "scheduled_reports": 54,
+      "completed_reports": 54,
+      "answerable_claims": 144,
+      "raw_correct": 112,
+      "raw_correct_reproducible": 108,
+      "published_correct": 112,
+      "published_incorrect": 0,
+      "correct_auto_decisions": 54,
+      "referrals": 0,
+      "auto_errors": 0,
+      "scheduled_decisions": 54,
+      "false_alerts": 0,
+      "automatic_negative_alerts": 6,
+      "median_report_seconds": 31.428,
+      "attempted_calls": 208,
+      "known_usage_calls": 208,
+      "unknown_usage_calls": 0,
+      "input_tokens": 363030,
+      "cached_input_tokens": 243840,
+      "output_tokens": 88641,
+      "api_list_cny_known_usage": "4.98711600",
+      "api_actual_cny": null,
+      "api_list_per_correct_release_cny": "0.04452782",
+      "labor_estimate_cny": "0.00000000",
+      "api_list_plus_labor_estimate_cny": "4.98711600"
+    }
+  },
+  "billing_observed": {
+    "source": "BeeHears usage log filtered to the project API key",
+    "source_url": "https://ai.beehears.com/usage-logs/common",
+    "route_observed_in_log": "GPT - Codex 0.1x",
+    "date": "2026-12-05",
+    "observed_credits": "0.174194",
+    "log_entries": 206,
+    "scope": "All date-matched requests on this key, including failed requests and connectivity probes.",
+    "cny": null
+  },
+  "budget_stops": [
+    {
+      "window": "2023-10-23",
+      "run_id": "H01_G_3",
+      "task_id": "H01",
+      "group": "G"
+    },
+    {
+      "window": "2024-01-11",
+      "run_id": "H01_E_1",
+      "task_id": "H01",
+      "group": "E"
+    },
+    {
+      "window": "2024-01-11",
+      "run_id": "H01_G_2",
+      "task_id": "H01",
+      "group": "G"
+    }
+  ]
+}

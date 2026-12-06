@@ -1,0 +1,93 @@
+{
+  "scope": "Targeted replays of prior provider-reported output violations.",
+  "scheduled": 5,
+  "captured": 5,
+  "completed": 2,
+  "correct_releases": 5,
+  "failures": {
+    "ValueError: Submission repair exhausted": 2,
+    "RuntimeError: Observed input bound or output cap violation": 1
+  },
+  "cases": [
+    {
+      "window": "2024-01-11",
+      "run_id": "H01_G_3",
+      "status": "completed",
+      "error": null,
+      "requests": 5,
+      "max_reported_output_per_call": 3878,
+      "total_reported_output": 6605,
+      "output_cap_violation": false,
+      "answerable": 3,
+      "raw_correct": 3,
+      "correct_reproducible": 3,
+      "correct_releases": 3,
+      "incorrect_releases": 0,
+      "downstream_decisions": 0
+    },
+    {
+      "window": "2023-10-23",
+      "run_id": "H02_E_3",
+      "status": "failed",
+      "error": "ValueError: Submission repair exhausted",
+      "requests": 7,
+      "max_reported_output_per_call": 1357,
+      "total_reported_output": 3738,
+      "output_cap_violation": false,
+      "answerable": 3,
+      "raw_correct": 0,
+      "correct_reproducible": 0,
+      "correct_releases": 0,
+      "incorrect_releases": 0,
+      "downstream_decisions": 2
+    },
+    {
+      "window": "2023-06-15",
+      "run_id": "H03_E_1",
+      "status": "completed",
+      "error": null,
+      "requests": 3,
+      "max_reported_output_per_call": 1847,
+      "total_reported_output": 1970,
+      "output_cap_violation": false,
+      "answerable": 2,
+      "raw_correct": 2,
+      "correct_reproducible": 2,
+      "correct_releases": 2,
+      "incorrect_releases": 0,
+      "downstream_decisions": 1
+    },
+    {
+      "window": "2023-10-23",
+      "run_id": "H02_G_3",
+      "status": "failed",
+      "error": "RuntimeError: Observed input bound or output cap violation",
+      "requests": 1,
+      "max_reported_output_per_call": 54,
+      "total_reported_output": 54,
+      "output_cap_violation": false,
+      "answerable": 3,
+      "raw_correct": 0,
+      "correct_reproducible": 0,
+      "correct_releases": 0,
+      "incorrect_releases": 0,
+      "downstream_decisions": 2
+    },
+    {
+      "window": "2024-01-11",
+      "run_id": "H01_G_2",
+      "status": "failed",
+      "error": "ValueError: Submission repair exhausted",
+      "requests": 4,
+      "max_reported_output_per_call": 3749,
+      "total_reported_output": 4692,
+      "output_cap_violation": false,
+      "answerable": 3,
+      "raw_correct": 0,
+      "correct_reproducible": 0,
+      "correct_releases": 0,
+      "incorrect_releases": 0,
+      "downstream_decisions": 0
+    }
+  ]
+}

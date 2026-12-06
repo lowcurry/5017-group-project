@@ -1,0 +1,269 @@
+{
+  "scope": "Paired frozen cases; a fresh model capture can change its tool or submission path.",
+  "old_input_budget": 48000,
+  "new_input_budget": 64000,
+  "old_total_budget": 60000,
+  "new_total_budget": 76000,
+  "output_budget": 12000,
+  "per_call_output_budget": 2048,
+  "model_calls_budget": 10,
+  "models": {
+    "qwen3.8-flash": {
+      "original_archive": "results",
+      "original": {
+        "scheduled_reports": 54,
+        "completed_reports": 51,
+        "answerable_claims": 144,
+        "raw_correct": 113,
+        "raw_correct_reproducible": 111,
+        "published_correct": 112,
+        "published_incorrect": 0,
+        "correct_auto_decisions": 44,
+        "referrals": 10,
+        "auto_errors": 0,
+        "scheduled_decisions": 54,
+        "false_alerts": 0,
+        "automatic_negative_alerts": 5,
+        "median_report_seconds": 13.051,
+        "attempted_calls": 212,
+        "known_usage_calls": 212,
+        "unknown_usage_calls": 0,
+        "input_tokens": 514160,
+        "cached_input_tokens": 316928,
+        "output_tokens": 73387,
+        "api_list_cny_known_usage": "0.38762330",
+        "labor_estimate_cny": "134.63537500",
+        "api_list_plus_labor_estimate_cny": "135.02299830"
+      },
+      "retest": {
+        "scheduled_reports": 54,
+        "completed_reports": 54,
+        "answerable_claims": 144,
+        "raw_correct": 115,
+        "raw_correct_reproducible": 107,
+        "published_correct": 108,
+        "published_incorrect": 0,
+        "correct_auto_decisions": 41,
+        "referrals": 13,
+        "auto_errors": 0,
+        "scheduled_decisions": 54,
+        "false_alerts": 0,
+        "automatic_negative_alerts": 4,
+        "median_report_seconds": 12.332,
+        "attempted_calls": 217,
+        "known_usage_calls": 217,
+        "unknown_usage_calls": 0,
+        "input_tokens": 485583,
+        "cached_input_tokens": 306688,
+        "output_tokens": 75468,
+        "api_list_cny_known_usage": "0.37754840",
+        "labor_estimate_cny": "175.02598750",
+        "api_list_plus_labor_estimate_cny": "175.40353590"
+      },
+      "paired_completion_status": {
+        "completed_to_completed": 51,
+        "failed_to_completed": 3
+      },
+      "original_incomplete": [
+        {
+          "window": "2023-06-15",
+          "run_id": "H02_E_2",
+          "status": "completed",
+          "new_error": null,
+          "new_calls": 4,
+          "new_peak_input_used_or_reserved": 16947
+        },
+        {
+          "window": "2023-06-15",
+          "run_id": "H02_G_2",
+          "status": "completed",
+          "new_error": null,
+          "new_calls": 4,
+          "new_peak_input_used_or_reserved": 16430
+        },
+        {
+          "window": "2023-10-23",
+          "run_id": "H02_E_3",
+          "status": "completed",
+          "new_error": null,
+          "new_calls": 5,
+          "new_peak_input_used_or_reserved": 20674
+        }
+      ],
+      "retest_failures": {},
+      "retest_output_cap_violations": [],
+      "retest_completed_above_original_input_cap": [
+        {
+          "window": "2024-01-11",
+          "run_id": "H03_G_1",
+          "peak_input_used_or_reserved": 55185
+        }
+      ]
+    },
+    "gpt-6.2-sol": {
+      "original_archive": "beehears_results",
+      "original": {
+        "scheduled_reports": 54,
+        "completed_reports": 51,
+        "answerable_claims": 144,
+        "raw_correct": 135,
+        "raw_correct_reproducible": 135,
+        "published_correct": 135,
+        "published_incorrect": 0,
+        "correct_auto_decisions": 54,
+        "referrals": 0,
+        "auto_errors": 0,
+        "scheduled_decisions": 54,
+        "false_alerts": 0,
+        "automatic_negative_alerts": 6,
+        "median_report_seconds": 33.0,
+        "attempted_calls": 198,
+        "known_usage_calls": 198,
+        "unknown_usage_calls": 0,
+        "input_tokens": 1347371,
+        "cached_input_tokens": 819567,
+        "output_tokens": 58992,
+        "api_list_cny_known_usage": null,
+        "labor_estimate_cny": "0.00000000",
+        "api_list_plus_labor_estimate_cny": null
+      },
+      "retest": {
+        "scheduled_reports": 54,
+        "completed_reports": 48,
+        "answerable_claims": 144,
+        "raw_correct": 118,
+        "raw_correct_reproducible": 116,
+        "published_correct": 117,
+        "published_incorrect": 0,
+        "correct_auto_decisions": 45,
+        "referrals": 9,
+        "auto_errors": 0,
+        "scheduled_decisions": 54,
+        "false_alerts": 0,
+        "automatic_negative_alerts": 5,
+        "median_report_seconds": 50.997,
+        "attempted_calls": 216,
+        "known_usage_calls": 215,
+        "unknown_usage_calls": 1,
+        "input_tokens": 441084,
+        "cached_input_tokens": 98226,
+        "output_tokens": 91533,
+        "api_list_cny_known_usage": null,
+        "labor_estimate_cny": "121.17183750",
+        "api_list_plus_labor_estimate_cny": null
+      },
+      "paired_completion_status": {
+        "completed_to_completed": 46,
+        "completed_to_failed": 5,
+        "failed_to_completed": 2,
+        "failed_to_failed": 1
+      },
+      "original_incomplete": [
+        {
+          "window": "2023-10-23",
+          "run_id": "H01_G_3",
+          "status": "completed",
+          "new_error": null,
+          "new_calls": 5,
+          "new_peak_input_used_or_reserved": 33368
+        },
+        {
+          "window": "2024-01-11",
+          "run_id": "H01_E_1",
+          "status": "completed",
+          "new_error": null,
+          "new_calls": 4,
+          "new_peak_input_used_or_reserved": 25436
+        },
+        {
+          "window": "2024-01-11",
+          "run_id": "H01_G_2",
+          "status": "failed",
+          "new_error": "RuntimeError: Observed input bound or output cap violation",
+          "new_calls": 3,
+          "new_peak_input_used_or_reserved": 20796
+        }
+      ],
+      "retest_failures": {
+        "2023-06-15/H02_E_2": "RuntimeError: BeeHears transport failure; usage unknown",
+        "2023-06-15/H03_E_1": "RuntimeError: Observed input bound or output cap violation",
+        "2023-10-23/H02_E_3": "RuntimeError: Observed input bound or output cap violation",
+        "2023-10-23/H02_G_3": "RuntimeError: Observed input bound or output cap violation",
+        "2024-01-11/H01_G_2": "RuntimeError: Observed input bound or output cap violation",
+        "2024-01-11/H01_G_3": "RuntimeError: Observed input bound or output cap violation"
+      },
+      "retest_output_cap_violations": [
+        {
+          "window": "2023-06-15",
+          "run_id": "H03_E_1",
+          "call": 3,
+          "requested_output_cap": 2048,
+          "reported_output_tokens": 2057
+        },
+        {
+          "window": "2023-10-23",
+          "run_id": "H02_E_3",
+          "call": 7,
+          "requested_output_cap": 2048,
+          "reported_output_tokens": 2163
+        },
+        {
+          "window": "2023-10-23",
+          "run_id": "H02_G_3",
+          "call": 4,
+          "requested_output_cap": 2048,
+          "reported_output_tokens": 2852
+        },
+        {
+          "window": "2024-01-11",
+          "run_id": "H01_G_2",
+          "call": 3,
+          "requested_output_cap": 2048,
+          "reported_output_tokens": 5423
+        },
+        {
+          "window": "2024-01-11",
+          "run_id": "H01_G_3",
+          "call": 6,
+          "requested_output_cap": 2048,
+          "reported_output_tokens": 2173
+        }
+      ],
+      "retest_completed_above_original_input_cap": [],
+      "original_credit_estimate": "0.17274847",
+      "retest_credit_estimate": "0.16831692",
+      "transport_retries": [
+        {
+          "window": "2024-01-11",
+          "run_id": "H01_E_3",
+          "error": "RuntimeError: BeeHears response stream ended before the usage record",
+          "attempted_calls": 4
+        },
+        {
+          "window": "2023-06-15",
+          "run_id": "H02_E_2",
+          "error": "RuntimeError: BeeHears transport failure; usage unknown",
+          "attempted_calls": 2
+        },
+        {
+          "window": "2023-10-23",
+          "run_id": "H03_E_2",
+          "error": "RuntimeError: BeeHears transport failure; usage unknown",
+          "attempted_calls": 2
+        },
+        {
+          "window": "2023-10-23",
+          "run_id": "H02_E_3",
+          "error": "KeyError: 'input_tokens'",
+          "attempted_calls": 6
+        }
+      ],
+      "credit_estimate_scope": "All retest and transport attempts; final score ledger excludes discarded transport attempts.",
+      "reserved_unknown_credits": "0.0308300",
+      "provider_usage_breakdown": {
+        "requests_with_reasoning_count": 210,
+        "provider_reported_reasoning_tokens": 13214
+      }
+    }
+  }
+}

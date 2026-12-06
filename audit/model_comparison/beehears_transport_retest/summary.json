@@ -1,0 +1,24 @@
+{
+  "window": "2023-06-15",
+  "run_id": "H02_E_2",
+  "status": "completed",
+  "error": null,
+  "attempts": 1,
+  "requests": 5,
+  "format_errors": [
+    {
+      "call_index": 2,
+      "code": "invalid_json",
+      "message": "Return one valid JSON action object.",
+      "response_sha256": "eb3877174a13569c69b2f9ed7a0f933f2ff5dbbf638da0d677aef0334e031eec",
+      "response_characters": 512,
+      "response_id": "resp_db757c3595386b27e3767d726a9acb3fa1368b3f38d8930d"
+    }
+  ],
+  "answerable": 3,
+  "raw_correct": 3,
+  "correct_reproducible": 3,
+  "correct_releases": 3,
+  "incorrect_releases": 0,
+  "downstream_decisions": 2
+}

@@ -1,0 +1,25 @@
+{
+  "attempted_calls": 20,
+  "calls_above_previous_output_limit": 3,
+  "calls_above_new_output_limit": 0,
+  "highest_reported_output": 3878,
+  "input_reservation_violations": [
+    {
+      "window": "2023-10-23",
+      "run_id": "H02_G_3",
+      "call": 1,
+      "reserved_input_tokens": 13915,
+      "reported_input_tokens": 15596,
+      "actual_output_tokens": 54
+    }
+  ],
+  "billing_observed": {
+    "provider": "BeeHears",
+    "token_label": "MSBD5017 GPT-6.2 Sol",
+    "route": "GPT - Codex 0.1x",
+    "hong_kong_date": "2026-12-06",
+    "log_entries": 20,
+    "credits": "0.027568",
+    "cny": null
+  }
+}

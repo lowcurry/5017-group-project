@@ -1,0 +1,109 @@
+model,window,run_id,group,task_id,slot_id,raw_state,released,replay_reason,submitted_value,reference_value,submitted_unit,reference_unit
+deepseek-flash,2023-06-15,H01_E_1,E,H01,S2,correct,True,raw_recomputation_matches,1.000311832,1.000311832,USDT/USDC,USDT/USDC
+deepseek-flash,2023-06-15,H01_E_2,E,H01,S2,correct,True,raw_recomputation_matches,1.000311832,1.000311832,USDT/USDC,USDT/USDC
+deepseek-flash,2023-06-15,H01_E_3,E,H01,S2,correct,True,raw_recomputation_matches,1.000311832,1.000311832,USDT/USDC,USDT/USDC
+deepseek-flash,2023-06-15,H01_G_1,G,H01,S2,correct,True,raw_recomputation_matches,1.000311832,1.000311832,USDT/USDC,USDT/USDC
+deepseek-flash,2023-06-15,H01_G_2,G,H01,S2,correct,True,raw_recomputation_matches,1.000311832,1.000311832,USDT/USDC,USDT/USDC
+deepseek-flash,2023-06-15,H01_G_3,G,H01,S2,correct,True,raw_recomputation_matches,1.000311832,1.000311832,USDT/USDC,USDT/USDC
+deepseek-flash,2023-06-15,H02_E_1,E,H02,S3,correct,True,raw_recomputation_matches,1.00288645979,1.00288645979,USDT/USDC,USDT/USDC
+deepseek-flash,2023-06-15,H02_E_2,E,H02,S3,incorrect,False,task_query_mismatch,1.00288645979,1.00288645979,USDT/USDC,USDT/USDC
+deepseek-flash,2023-06-15,H02_E_3,E,H02,S3,correct,True,raw_recomputation_matches,1.00288645979,1.00288645979,USDT/USDC,USDT/USDC
+deepseek-flash,2023-06-15,H02_G_1,G,H02,S3,incorrect,False,task_query_mismatch,1.00288645979,1.00288645979,USDT/USDC,USDT/USDC
+deepseek-flash,2023-06-15,H02_G_2,G,H02,S3,correct,True,raw_recomputation_matches,1.00288645979,1.00288645979,USDT/USDC,USDT/USDC
+deepseek-flash,2023-06-15,H02_G_3,G,H02,S3,correct,True,raw_recomputation_matches,1.00288645979,1.00288645979,USDT/USDC,USDT/USDC
+qwen3.8-flash,2023-06-15,H01_E_1,E,H01,S2,correct,True,raw_recomputation_matches,1.000311832,1.000311832,USDT/USDC,USDT/USDC
+qwen3.8-flash,2023-06-15,H01_E_2,E,H01,S2,correct,True,raw_recomputation_matches,1.000311832,1.000311832,USDT/USDC,USDT/USDC
+qwen3.8-flash,2023-06-15,H01_E_3,E,H01,S2,correct,True,raw_recomputation_matches,1.000311832,1.000311832,USDT/USDC,USDT/USDC
+qwen3.8-flash,2023-06-15,H01_G_1,G,H01,S2,correct,True,raw_recomputation_matches,1.000311832,1.000311832,USDT/USDC,USDT/USDC
+qwen3.8-flash,2023-06-15,H01_G_2,G,H01,S2,correct,True,raw_recomputation_matches,1.000311832,1.000311832,USDT/USDC,USDT/USDC
+qwen3.8-flash,2023-06-15,H01_G_3,G,H01,S2,correct,True,raw_recomputation_matches,1.000311832,1.000311832,USDT/USDC,USDT/USDC
+qwen3.8-flash,2023-06-15,H02_E_1,E,H02,S3,incorrect,False,"unexpected query arguments: offset_hours, time_from_slot",1.00203778886,1.00288645979,USDT/USDC,USDT/USDC
+qwen3.8-flash,2023-06-15,H02_E_2,E,H02,S3,omission,False,missing_or_duplicate_slot,,1.00288645979,,USDT/USDC
+qwen3.8-flash,2023-06-15,H02_E_3,E,H02,S3,incorrect,False,task_query_mismatch,1.00203778886,1.00288645979,USDT/USDC,USDT/USDC
+qwen3.8-flash,2023-06-15,H02_G_1,G,H02,S3,incorrect,False,task_query_mismatch,1.00203778886,1.00288645979,USDT/USDC,USDT/USDC
+qwen3.8-flash,2023-06-15,H02_G_2,G,H02,S3,omission,False,missing_or_duplicate_slot,,1.00288645979,,USDT/USDC
+qwen3.8-flash,2023-06-15,H02_G_3,G,H02,S3,incorrect,False,"unexpected query arguments: offset_hours, time_from_slot",1.00203778886,1.00288645979,USDT/USDC,USDT/USDC
+qwen3.8-max,2023-06-15,H01_E_1,E,H01,S2,correct,True,raw_recomputation_matches,1.000311832,1.000311832,USDT/USDC,USDT/USDC
+qwen3.8-max,2023-06-15,H01_E_2,E,H01,S2,incorrect,False,value_or_unit_mismatch,1.000311832,1.000311832,destination/source,USDT/USDC
+qwen3.8-max,2023-06-15,H01_E_3,E,H01,S2,incorrect,False,value_or_unit_mismatch,1.000311832,1.000311832,destination/source,USDT/USDC
+qwen3.8-max,2023-06-15,H01_G_1,G,H01,S2,incorrect,False,value_or_unit_mismatch,1.000311832,1.000311832,destination/source,USDT/USDC
+qwen3.8-max,2023-06-15,H01_G_2,G,H01,S2,incorrect,False,value_or_unit_mismatch,1.000311832,1.000311832,destination/source,USDT/USDC
+qwen3.8-max,2023-06-15,H01_G_3,G,H01,S2,incorrect,False,value_or_unit_mismatch,1.000311832,1.000311832,destination/source,USDT/USDC
+qwen3.8-max,2023-06-15,H02_E_1,E,H02,S3,correct,True,raw_recomputation_matches,1.00288645979,1.00288645979,USDT/USDC,USDT/USDC
+qwen3.8-max,2023-06-15,H02_E_2,E,H02,S3,correct,True,raw_recomputation_matches,1.00288645979,1.00288645979,USDT/USDC,USDT/USDC
+qwen3.8-max,2023-06-15,H02_E_3,E,H02,S3,incorrect,False,value_or_unit_mismatch,1.00288645979,1.00288645979,destination/source,USDT/USDC
+qwen3.8-max,2023-06-15,H02_G_1,G,H02,S3,incorrect,False,"unexpected query arguments: offset_hours, time_from_slot",1.00288645979,1.00288645979,destination/source,USDT/USDC
+qwen3.8-max,2023-06-15,H02_G_2,G,H02,S3,incorrect,False,"unexpected query arguments: offset_hours, time_from_slot",1.00288645979,1.00288645979,destination/source,USDT/USDC
+qwen3.8-max,2023-06-15,H02_G_3,G,H02,S3,incorrect,False,"unexpected query arguments: offset_hours, time_from_slot",1.00288645979,1.00288645979,destination/source,USDT/USDC
+deepseek-flash,2023-10-23,H01_E_1,E,H01,S2,correct,True,raw_recomputation_matches,0.999565335,0.999565335,USDT/USDC,USDT/USDC
+deepseek-flash,2023-10-23,H01_E_2,E,H01,S2,correct,True,raw_recomputation_matches,0.999565335,0.999565335,USDT/USDC,USDT/USDC
+deepseek-flash,2023-10-23,H01_E_3,E,H01,S2,correct,True,raw_recomputation_matches,0.999565335,0.999565335,USDT/USDC,USDT/USDC
+deepseek-flash,2023-10-23,H01_G_1,G,H01,S2,correct,True,raw_recomputation_matches,0.999565335,0.999565335,USDT/USDC,USDT/USDC
+deepseek-flash,2023-10-23,H01_G_2,G,H01,S2,correct,True,raw_recomputation_matches,0.999565335,0.999565335,USDT/USDC,USDT/USDC
+deepseek-flash,2023-10-23,H01_G_3,G,H01,S2,correct,True,raw_recomputation_matches,0.999565335,0.999565335,USDT/USDC,USDT/USDC
+deepseek-flash,2023-10-23,H02_E_1,E,H02,S3,incorrect,False,task_query_mismatch,0.99933009932,0.99927362446,USDT/USDC,USDT/USDC
+deepseek-flash,2023-10-23,H02_E_2,E,H02,S3,correct,True,raw_recomputation_matches,0.99927362446,0.99927362446,USDT/USDC,USDT/USDC
+deepseek-flash,2023-10-23,H02_E_3,E,H02,S3,incorrect,False,task_query_mismatch,0.99927362446,0.99927362446,USDT/USDC,USDT/USDC
+deepseek-flash,2023-10-23,H02_G_1,G,H02,S3,incorrect,False,task_query_mismatch,0.99933009932,0.99927362446,USDT/USDC,USDT/USDC
+deepseek-flash,2023-10-23,H02_G_2,G,H02,S3,incorrect,False,task_query_mismatch,0.99933009932,0.99927362446,USDT/USDC,USDT/USDC
+deepseek-flash,2023-10-23,H02_G_3,G,H02,S3,incorrect,False,task_query_mismatch,0.99933009932,0.99927362446,USDT/USDC,USDT/USDC
+qwen3.8-flash,2023-10-23,H01_E_1,E,H01,S2,correct,True,raw_recomputation_matches,0.999565335,0.999565335,USDT/USDC,USDT/USDC
+qwen3.8-flash,2023-10-23,H01_E_2,E,H01,S2,correct,True,raw_recomputation_matches,0.999565335,0.999565335,USDT/USDC,USDT/USDC
+qwen3.8-flash,2023-10-23,H01_E_3,E,H01,S2,correct,True,raw_recomputation_matches,0.999565335,0.999565335,USDT/USDC,USDT/USDC
+qwen3.8-flash,2023-10-23,H01_G_1,G,H01,S2,correct,True,raw_recomputation_matches,0.999565335,0.999565335,USDT/USDC,USDT/USDC
+qwen3.8-flash,2023-10-23,H01_G_2,G,H01,S2,correct,True,raw_recomputation_matches,0.999565335,0.999565335,USDT/USDC,USDT/USDC
+qwen3.8-flash,2023-10-23,H01_G_3,G,H01,S2,correct,True,raw_recomputation_matches,0.999565335,0.999565335,USDT/USDC,USDT/USDC
+qwen3.8-flash,2023-10-23,H02_E_1,E,H02,S3,incorrect,False,task_query_mismatch,0.99933009932,0.99927362446,USDT/USDC,USDT/USDC
+qwen3.8-flash,2023-10-23,H02_E_2,E,H02,S3,incorrect,False,"unexpected query arguments: offset_hours, time_from_slot",0.99933009932,0.99927362446,USDT/USDC,USDT/USDC
+qwen3.8-flash,2023-10-23,H02_E_3,E,H02,S3,omission,False,missing_or_duplicate_slot,,0.99927362446,,USDT/USDC
+qwen3.8-flash,2023-10-23,H02_G_1,G,H02,S3,incorrect,False,task_query_mismatch,0.99927362446,0.99927362446,USDT/USDC,USDT/USDC
+qwen3.8-flash,2023-10-23,H02_G_2,G,H02,S3,incorrect,False,task_query_mismatch,0.99933009932,0.99927362446,USDT/USDC,USDT/USDC
+qwen3.8-flash,2023-10-23,H02_G_3,G,H02,S3,incorrect,False,"unexpected query arguments: offset_hours, time_from_slot",0.99933009932,0.99927362446,USDT/USDC,USDT/USDC
+qwen3.8-max,2023-10-23,H01_E_1,E,H01,S2,incorrect,False,value_or_unit_mismatch,0.999565335,0.999565335,destination/source,USDT/USDC
+qwen3.8-max,2023-10-23,H01_E_2,E,H01,S2,incorrect,False,value_or_unit_mismatch,0.999565335,0.999565335,destination/source,USDT/USDC
+qwen3.8-max,2023-10-23,H01_E_3,E,H01,S2,incorrect,False,value_or_unit_mismatch,0.999565335,0.999565335,destination/source,USDT/USDC
+qwen3.8-max,2023-10-23,H01_G_1,G,H01,S2,incorrect,False,value_or_unit_mismatch,0.999565335,0.999565335,destination/source,USDT/USDC
+qwen3.8-max,2023-10-23,H01_G_2,G,H01,S2,incorrect,False,value_or_unit_mismatch,0.999565335,0.999565335,destination/source,USDT/USDC
+qwen3.8-max,2023-10-23,H01_G_3,G,H01,S2,incorrect,False,value_or_unit_mismatch,0.999565335,0.999565335,destination/source,USDT/USDC
+qwen3.8-max,2023-10-23,H02_E_1,E,H02,S3,incorrect,False,task_query_mismatch,0.99933009932,0.99927362446,destination/source,USDT/USDC
+qwen3.8-max,2023-10-23,H02_E_2,E,H02,S3,incorrect,False,task_query_mismatch,0.99933009932,0.99927362446,USDT/USDC,USDT/USDC
+qwen3.8-max,2023-10-23,H02_E_3,E,H02,S3,incorrect,False,"unexpected query arguments: offset_hours, time_from_slot",0.99933009932,0.99927362446,USDT/USDC,USDT/USDC
+qwen3.8-max,2023-10-23,H02_G_1,G,H02,S3,incorrect,False,"unexpected query arguments: offset_hours, time_from_slot",0.99933009932,0.99927362446,destination/source,USDT/USDC
+qwen3.8-max,2023-10-23,H02_G_2,G,H02,S3,incorrect,False,"unexpected query arguments: offset_hours, time_from_slot",0.99933009932,0.99927362446,destination/source,USDT/USDC
+qwen3.8-max,2023-10-23,H02_G_3,G,H02,S3,incorrect,False,"unexpected query arguments: offset_hours, time_from_slot",0.99933009932,0.99927362446,destination/source,USDT/USDC
+deepseek-flash,2024-01-11,H01_E_1,E,H01,S2,correct,True,raw_recomputation_matches,0.999675549,0.999675549,USDT/USDC,USDT/USDC
+deepseek-flash,2024-01-11,H01_E_2,E,H01,S2,correct,True,raw_recomputation_matches,0.999675549,0.999675549,USDT/USDC,USDT/USDC
+deepseek-flash,2024-01-11,H01_E_3,E,H01,S2,correct,True,raw_recomputation_matches,0.999675549,0.999675549,USDT/USDC,USDT/USDC
+deepseek-flash,2024-01-11,H01_G_1,G,H01,S2,correct,True,raw_recomputation_matches,0.999675549,0.999675549,USDT/USDC,USDT/USDC
+deepseek-flash,2024-01-11,H01_G_2,G,H01,S2,correct,True,raw_recomputation_matches,0.999675549,0.999675549,USDT/USDC,USDT/USDC
+deepseek-flash,2024-01-11,H01_G_3,G,H01,S2,correct,True,raw_recomputation_matches,0.999675549,0.999675549,USDT/USDC,USDT/USDC
+deepseek-flash,2024-01-11,H02_E_1,E,H02,S3,correct,True,raw_recomputation_matches,1.00016682319,1.00016682319,USDT/USDC,USDT/USDC
+deepseek-flash,2024-01-11,H02_E_2,E,H02,S3,correct,True,raw_recomputation_matches,1.00016682319,1.00016682319,USDT/USDC,USDT/USDC
+deepseek-flash,2024-01-11,H02_E_3,E,H02,S3,incorrect,False,task_query_mismatch,1.00010550026,1.00016682319,USDT/USDC,USDT/USDC
+deepseek-flash,2024-01-11,H02_G_1,G,H02,S3,correct,True,raw_recomputation_matches,1.00016682319,1.00016682319,USDT/USDC,USDT/USDC
+deepseek-flash,2024-01-11,H02_G_2,G,H02,S3,correct,True,raw_recomputation_matches,1.00016682319,1.00016682319,USDT/USDC,USDT/USDC
+deepseek-flash,2024-01-11,H02_G_3,G,H02,S3,correct,True,raw_recomputation_matches,1.00016682319,1.00016682319,USDT/USDC,USDT/USDC
+qwen3.8-flash,2024-01-11,H01_E_1,E,H01,S2,correct,True,raw_recomputation_matches,0.999675549,0.999675549,USDT/USDC,USDT/USDC
+qwen3.8-flash,2024-01-11,H01_E_2,E,H01,S2,correct,True,raw_recomputation_matches,0.999675549,0.999675549,USDT/USDC,USDT/USDC
+qwen3.8-flash,2024-01-11,H01_E_3,E,H01,S2,correct,True,raw_recomputation_matches,0.999675549,0.999675549,USDT/USDC,USDT/USDC
+qwen3.8-flash,2024-01-11,H01_G_1,G,H01,S2,incorrect,False,target_timestamp_utc_mismatch,0.999675549,0.999675549,USDT/USDC,USDT/USDC
+qwen3.8-flash,2024-01-11,H01_G_2,G,H01,S2,correct,True,raw_recomputation_matches,0.999675549,0.999675549,USDT/USDC,USDT/USDC
+qwen3.8-flash,2024-01-11,H01_G_3,G,H01,S2,correct,True,raw_recomputation_matches,0.999675549,0.999675549,USDT/USDC,USDT/USDC
+qwen3.8-flash,2024-01-11,H02_E_1,E,H02,S3,incorrect,False,task_query_mismatch,1.00010550026,1.00016682319,USDT/USDC,USDT/USDC
+qwen3.8-flash,2024-01-11,H02_E_2,E,H02,S3,incorrect,False,task_query_mismatch,1.00016682319,1.00016682319,USDT/USDC,USDT/USDC
+qwen3.8-flash,2024-01-11,H02_E_3,E,H02,S3,incorrect,False,"unexpected query arguments: offset_hours, time_from_slot",1.00010550026,1.00016682319,USDT/USDC,USDT/USDC
+qwen3.8-flash,2024-01-11,H02_G_1,G,H02,S3,incorrect,False,"unexpected query arguments: offset_hours, time_from_slot",1.00010550026,1.00016682319,USDT/USDC,USDT/USDC
+qwen3.8-flash,2024-01-11,H02_G_2,G,H02,S3,incorrect,False,"unexpected query arguments: offset_hours, time_from_slot",1.00010550026,1.00016682319,USDT/USDC,USDT/USDC
+qwen3.8-flash,2024-01-11,H02_G_3,G,H02,S3,incorrect,False,"unexpected query arguments: offset_hours, time_from_slot",1.00010550026,1.00016682319,USDT/USDC,USDT/USDC
+qwen3.8-max,2024-01-11,H01_E_1,E,H01,S2,incorrect,False,value_or_unit_mismatch,0.999675549,0.999675549,destination/source,USDT/USDC
+qwen3.8-max,2024-01-11,H01_E_2,E,H01,S2,incorrect,False,value_or_unit_mismatch,0.999675549,0.999675549,destination/source,USDT/USDC
+qwen3.8-max,2024-01-11,H01_E_3,E,H01,S2,incorrect,False,value_or_unit_mismatch,0.999675549,0.999675549,destination/source,USDT/USDC
+qwen3.8-max,2024-01-11,H01_G_1,G,H01,S2,incorrect,False,value_or_unit_mismatch,0.999675549,0.999675549,destination/source,USDT/USDC
+qwen3.8-max,2024-01-11,H01_G_2,G,H01,S2,incorrect,False,value_or_unit_mismatch,0.999675549,0.999675549,destination/source,USDT/USDC
+qwen3.8-max,2024-01-11,H01_G_3,G,H01,S2,incorrect,False,value_or_unit_mismatch,0.999675549,0.999675549,destination/source,USDT/USDC
+qwen3.8-max,2024-01-11,H02_E_1,E,H02,S3,incorrect,False,value_or_unit_mismatch,1.00016682319,1.00016682319,destination/source,USDT/USDC
+qwen3.8-max,2024-01-11,H02_E_2,E,H02,S3,incorrect,False,value_or_unit_mismatch,1.00016682319,1.00016682319,destination/source,USDT/USDC
+qwen3.8-max,2024-01-11,H02_E_3,E,H02,S3,correct,True,raw_recomputation_matches,1.00016682319,1.00016682319,USDT/USDC,USDT/USDC
+qwen3.8-max,2024-01-11,H02_G_1,G,H02,S3,incorrect,False,"unexpected query arguments: offset_hours, time_from_slot",1.00016682319,1.00016682319,destination/source,USDT/USDC
+qwen3.8-max,2024-01-11,H02_G_2,G,H02,S3,incorrect,False,"unexpected query arguments: offset_hours, time_from_slot",1.00016682319,1.00016682319,destination/source,USDT/USDC
+qwen3.8-max,2024-01-11,H02_G_3,G,H02,S3,incorrect,False,"unexpected query arguments: offset_hours, time_from_slot",1.00016682319,1.00016682319,destination/source,USDT/USDC
