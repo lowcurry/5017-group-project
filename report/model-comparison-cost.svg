@@ -2,48 +2,49 @@
 <!DOCTYPE svg
   PUBLIC '-//W3C//DTD SVG 1.0//EN'
   'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
-<svg width="495.27559055118115" height="153" preserveAspectRatio="xMinYMin meet" viewBox="0 0 495 153" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="495.27559055118115" height="139" preserveAspectRatio="xMinYMin meet" viewBox="0 0 495 139" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
 	<title>...</title>
 	<desc>...</desc>
 	<clipPath id="clip">
-		<rect x="0" y="0" width="495.27559055118115" height="153"/>
+		<rect x="0" y="0" width="495.27559055118115" height="139"/>
 	</clipPath>
-	<g id="group" transform="scale(1,-1) translate(0,-153)" style="clip-path: url(#clip)">
+	<g id="group" transform="scale(1,-1) translate(0,-139)" style="clip-path: url(#clip)">
 		<g transform="">
-			<path d="M 112,36 L 112,138 Z" style="stroke: rgb(89%,91%,93%); stroke-linecap: butt; stroke-width: 0.7;"/>
-			<text x="109.776" y="25" style="font-family: Helvetica; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,50) scale(1,-1)">0</text>
-			<path d="M 191.068898,36 L 191.068898,138 Z" style="stroke: rgb(89%,91%,93%); stroke-linecap: butt; stroke-width: 0.7;"/>
-			<text x="184.3968976377953" y="25" style="font-family: Helvetica; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,50) scale(1,-1)">200</text>
-			<path d="M 270.137795,36 L 270.137795,138 Z" style="stroke: rgb(89%,91%,93%); stroke-linecap: butt; stroke-width: 0.7;"/>
-			<text x="263.46579527559055" y="25" style="font-family: Helvetica; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,50) scale(1,-1)">400</text>
-			<path d="M 349.206693,36 L 349.206693,138 Z" style="stroke: rgb(89%,91%,93%); stroke-linecap: butt; stroke-width: 0.7;"/>
-			<text x="342.5346929133858" y="25" style="font-family: Helvetica; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,50) scale(1,-1)">600</text>
-			<path d="M 428.275591,36 L 428.275591,138 Z" style="stroke: rgb(89%,91%,93%); stroke-linecap: butt; stroke-width: 0.7;"/>
-			<text x="421.6035905511811" y="25" style="font-family: Helvetica; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,50) scale(1,-1)">800</text>
-			<text x="0" y="126.5" style="font-family: Helvetica; font-size: 9px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,253) scale(1,-1)">DeepSeek V4.1 Flash</text>
-			<rect x="112.0" y="124" width="0.13520194014154185" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(10%,21%,36%); fill-rule: evenodd;"/>
-			<rect x="112.13520194014154" y="124" width="10.645470684301173" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(48%,63%,70%); fill-rule: evenodd;"/>
-			<text x="471.7575905511811" y="126.5" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,253) scale(1,-1)">27.27</text>
-			<text x="0" y="106.5" style="font-family: Helvetica; font-size: 9px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,213) scale(1,-1)">Qwen 3.8 Flash</text>
-			<rect x="112.0" y="104" width="0.14926167896456377" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(10%,21%,36%); fill-rule: evenodd;"/>
-			<rect x="112.14926167896456" y="104" width="69.19555944795769" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(48%,63%,70%); fill-rule: evenodd;"/>
-			<text x="466.75359055118116" y="106.5" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,213) scale(1,-1)">175.40</text>
-			<text x="0" y="86.5" style="font-family: Helvetica; font-size: 9px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,173) scale(1,-1)">Qwen 3.8 Max</text>
-			<rect x="112.0" y="84" width="1.9716288225590546" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(10%,21%,36%); fill-rule: evenodd;"/>
-			<text x="476.76159055118114" y="86.5" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,173) scale(1,-1)">4.99</text>
-			<text x="0" y="66.5" style="font-family: Helvetica; font-size: 9px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,133) scale(1,-1)">GPT-6.2 Sol</text>
-			<rect x="112.0" y="64" width="0.06893268797922758" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(10%,21%,36%); fill-rule: evenodd;"/>
-			<rect x="112.06893268797923" y="64" width="10.645470684301188" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(48%,63%,70%); fill-rule: evenodd;"/>
-			<text x="471.7575905511811" y="66.5" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,133) scale(1,-1)">27.10</text>
-			<text x="0" y="46.5" style="font-family: Helvetica; font-size: 9px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,93) scale(1,-1)">All-human projection</text>
-			<rect x="112.0" y="44" width="287.4277084761319" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(48%,63%,70%); fill-rule: evenodd;"/>
-			<text x="466.75359055118116" y="46.5" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,93) scale(1,-1)">727.03</text>
-			<text x="201.4497952755906" y="13" style="font-family: Helvetica; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,26) scale(1,-1)">Estimated cost per 54 decisions (CNY)</text>
-			<text x="456.05159055118116" y="143" style="font-family: Helvetica-Bold; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,286) scale(1,-1)">Total CNY</text>
-			<rect x="0" y="2" width="8" height="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(10%,21%,36%); fill-rule: evenodd;"/>
-			<text x="12" y="2" style="font-family: Helvetica; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,4) scale(1,-1)">API</text>
-			<rect x="48" y="2" width="8" height="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(48%,63%,70%); fill-rule: evenodd;"/>
-			<text x="60" y="2" style="font-family: Helvetica; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,4) scale(1,-1)">Review labor</text>
+			<path d="M 113,35 L 113,123 Z" style="stroke: rgb(89%,91%,93%); stroke-linecap: butt; stroke-width: 0.7;"/>
+			<text x="111.0" y="23" style="font-family: Times-Roman; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,46) scale(1,-1)">0</text>
+			<path d="M 191.568898,35 L 191.568898,123 Z" style="stroke: rgb(89%,91%,93%); stroke-linecap: butt; stroke-width: 0.7;"/>
+			<text x="185.5688976377953" y="23" style="font-family: Times-Roman; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,46) scale(1,-1)">100</text>
+			<path d="M 270.137795,35 L 270.137795,123 Z" style="stroke: rgb(89%,91%,93%); stroke-linecap: butt; stroke-width: 0.7;"/>
+			<text x="264.1377952755906" y="23" style="font-family: Times-Roman; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,46) scale(1,-1)">200</text>
+			<path d="M 348.706693,35 L 348.706693,123 Z" style="stroke: rgb(89%,91%,93%); stroke-linecap: butt; stroke-width: 0.7;"/>
+			<text x="342.70669291338584" y="23" style="font-family: Times-Roman; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,46) scale(1,-1)">300</text>
+			<path d="M 427.275591,35 L 427.275591,123 Z" style="stroke: rgb(89%,91%,93%); stroke-linecap: butt; stroke-width: 0.7;"/>
+			<text x="421.27559055118115" y="23" style="font-family: Times-Roman; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,46) scale(1,-1)">400</text>
+			<text x="0" y="111" style="font-family: Times-Roman; font-size: 9px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,222) scale(1,-1)">DeepSeek V4.1 Flash</text>
+			<rect x="113" y="115" width="21.424999948185445" height="6" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(48%,63%,70%); fill-rule: evenodd;"/>
+			<text x="138.42499994818544" y="115" style="font-family: Times-Roman; font-size: 7.5px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,230) scale(1,-1)">27.27</text>
+			<rect x="113" y="107" width="106.05022392259491" height="6" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(10%,21%,36%); fill-rule: evenodd;"/>
+			<text x="223.0502239225949" y="107" style="font-family: Times-Roman; font-size: 7.5px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,214) scale(1,-1)">134.98</text>
+			<text x="0" y="88" style="font-family: Times-Roman; font-size: 9px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,176) scale(1,-1)">Qwen 3.8 Flash</text>
+			<rect x="113" y="92" width="137.8126245743445" height="6" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(48%,63%,70%); fill-rule: evenodd;"/>
+			<text x="254.8126245743445" y="92" style="font-family: Times-Roman; font-size: 7.5px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,184) scale(1,-1)">175.40</text>
+			<rect x="113" y="84" width="285.9067665295611" height="6" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(10%,21%,36%); fill-rule: evenodd;"/>
+			<text x="402.9067665295611" y="84" style="font-family: Times-Roman; font-size: 7.5px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,168) scale(1,-1)">363.89</text>
+			<text x="0" y="65" style="font-family: Times-Roman; font-size: 9px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,130) scale(1,-1)">Qwen 3.8 Max</text>
+			<rect x="113" y="69" width="3.9183220651181045" height="6" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(48%,63%,70%); fill-rule: evenodd;"/>
+			<text x="120.9183220651181" y="69" style="font-family: Times-Roman; font-size: 7.5px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,138) scale(1,-1)">4.99</text>
+			<rect x="113" y="61" width="162.59061701713586" height="6" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(10%,21%,36%); fill-rule: evenodd;"/>
+			<text x="279.59061701713586" y="61" style="font-family: Times-Roman; font-size: 7.5px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,122) scale(1,-1)">206.94</text>
+			<text x="0" y="42" style="font-family: Times-Roman; font-size: 9px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,84) scale(1,-1)">GPT-6.2 Sol</text>
+			<rect x="113" y="46" width="21.293299564210827" height="6" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(48%,63%,70%); fill-rule: evenodd;"/>
+			<text x="138.29329956421083" y="46" style="font-family: Times-Roman; font-size: 7.5px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,92) scale(1,-1)">27.10</text>
+			<rect x="113" y="38" width="63.605911551415545" height="6" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(10%,21%,36%); fill-rule: evenodd;"/>
+			<text x="180.60591155141555" y="38" style="font-family: Times-Roman; font-size: 7.5px;fill: rgb(11%,14%,16%); stroke:none;" transform="translate(0,76) scale(1,-1)">80.96</text>
+			<text x="207.58979527559057" y="12" style="font-family: Times-Roman; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,24) scale(1,-1)">Estimated cost per 54 decisions (CNY)</text>
+			<rect x="0" y="1" width="7" height="7" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(48%,63%,70%); fill-rule: evenodd;"/>
+			<text x="11" y="1" style="font-family: Times-Roman; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,2) scale(1,-1)">Original rules</text>
+			<rect x="100" y="1" width="7" height="7" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(10%,21%,36%); fill-rule: evenodd;"/>
+			<text x="111" y="1" style="font-family: Times-Roman; font-size: 8px;fill: rgb(35%,39%,46%); stroke:none;" transform="translate(0,2) scale(1,-1)">Peak requires quote</text>
 		</g>
 	</g>
 </svg>
