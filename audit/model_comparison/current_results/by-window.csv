@@ -1,0 +1,7 @@
+window,model,scheduled_reports,completed_reports,answerable_claims,raw_correct,raw_correct_reproducible,published_correct,published_incorrect,correct_auto_decisions,referrals,auto_errors,scheduled_decisions,false_alerts,automatic_negative_alerts,median_report_seconds,attempted_calls,known_usage_calls,unknown_usage_calls,input_tokens,cached_input_tokens,output_tokens,api_list_cny_known_usage,api_actual_cny,api_list_per_correct_release_cny,labor_estimate_cny,api_list_plus_labor_estimate_cny
+2023-06-15,qwen3.8-flash,18,18,48,38,34,35,0,12,6,0,18,0,4,12.398,74,74,0,155264,94208,24412,0.12417800,,0.00354794,80.78122500,80.90540300
+2023-10-23,qwen3.8-flash,18,18,48,39,37,37,0,14,4,0,18,0,0,12.333,71,71,0,148464,86528,25234,0.12633340,,0.00341442,53.85415000,53.98048340
+2024-01-11,qwen3.8-flash,18,18,48,38,36,36,0,15,3,0,18,0,0,12.196,72,72,0,181855,125952,25822,0.12703700,,0.00352881,40.39061250,40.51764950
+2023-06-15,gpt-6.2-sol,18,18,48,47,45,46,0,18,0,0,18,0,6,49.895,74,74,0,144488,25267,26774,,,,0.00000000,
+2023-10-23,gpt-6.2-sol,18,18,48,42,42,42,0,18,0,0,18,0,0,57.62,72,72,0,164071,50940,34348,,,,0.00000000,
+2024-01-11,gpt-6.2-sol,18,18,48,44,44,44,0,16,2,0,18,0,0,49.869,71,71,0,148894,32769,33364,,,,26.92707500,

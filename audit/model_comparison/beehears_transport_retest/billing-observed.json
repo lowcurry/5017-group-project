@@ -1,0 +1,23 @@
+{
+  "provider": "BeeHears",
+  "source": "https://ai.beehears.com/usage-logs/common",
+  "token_name": "MSBD5017 GPT-6.2 Sol",
+  "route": "GPT - Codex 0.1x",
+  "timezone": "Asia/Hong_Kong",
+  "campaign_start": "2026-12-05T22:54:00+08:00",
+  "campaign_cutoff": "2026-12-06T01:45:00+08:00",
+  "campaign_log_entries": 268,
+  "campaign_debit_credits": "0.216902",
+  "last_report_log_entries": 5,
+  "last_report_debit_credits": "0.003534",
+  "cny_per_credit": null,
+  "scope": "Total shown for the named token and time interval, covering the 64,000-token rerun, connectivity checks and subsequent targeted retries.",
+  "cny_estimate": {
+    "currency": "CNY",
+    "cny_per_credit": "1.055",
+    "campaign_api_cny": "0.22883161",
+    "last_report_api_cny": "0.00372837",
+    "quote_record": "audit/model_comparison/beehears_wallet_quote.json",
+    "basis": "Wallet-linked voucher quote including the payment fee. The campaign total includes the last report."
+  }
+}

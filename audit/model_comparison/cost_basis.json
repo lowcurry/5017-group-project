@@ -1,0 +1,12 @@
+{
+  "currency": "CNY",
+  "reference_date": "2026-12-04",
+  "labor_hkd_per_hour": "125",
+  "cny_per_hkd": "0.85596",
+  "fx_source": "https://www.chinamoney.com.cn/english/bmkcpr/index.html?tab=2",
+  "api_tariffs_cny_per_million_tokens": {
+    "deepseek-flash": {"input": "1", "cached_input": "0.02", "output": "4", "basis": "Official off-peak (Saturday)", "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"},
+    "qwen3.8-flash": {"input": "0.8", "cached_input": "0.1", "output": "2.7", "basis": "Bailian Beijing on-demand list, implicit cache", "source": "https://help.aliyun.com/zh/model-studio/qwen3-8-flash"},
+    "qwen3.8-max": {"input": "12", "cached_input": "1.5", "output": "36", "basis": "Bailian Beijing on-demand list, implicit cache", "source": "https://help.aliyun.com/zh/model-studio/qwen3-8-max"}
+  }
+}

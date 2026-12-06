@@ -1,0 +1,154 @@
+{
+  "model_order": [
+    "qwen3.8-flash",
+    "gpt-6.2-sol"
+  ],
+  "models": {
+    "qwen3.8-flash": {
+      "scheduled_reports": 54,
+      "completed_reports": 54,
+      "answerable_claims": 144,
+      "raw_correct": 115,
+      "raw_correct_reproducible": 107,
+      "published_correct": 108,
+      "published_incorrect": 0,
+      "correct_auto_decisions": 41,
+      "referrals": 13,
+      "auto_errors": 0,
+      "scheduled_decisions": 54,
+      "false_alerts": 0,
+      "automatic_negative_alerts": 4,
+      "median_report_seconds": 12.332,
+      "attempted_calls": 217,
+      "known_usage_calls": 217,
+      "unknown_usage_calls": 0,
+      "input_tokens": 485583,
+      "cached_input_tokens": 306688,
+      "output_tokens": 75468,
+      "api_list_cny_known_usage": "0.37754840",
+      "api_actual_cny": null,
+      "api_list_per_correct_release_cny": "0.00349582",
+      "labor_estimate_cny": "175.02598750",
+      "api_list_plus_labor_estimate_cny": "175.40353590"
+    },
+    "gpt-6.2-sol": {
+      "scheduled_reports": 54,
+      "completed_reports": 54,
+      "answerable_claims": 144,
+      "raw_correct": 133,
+      "raw_correct_reproducible": 131,
+      "published_correct": 132,
+      "published_incorrect": 0,
+      "correct_auto_decisions": 52,
+      "referrals": 2,
+      "auto_errors": 0,
+      "scheduled_decisions": 54,
+      "false_alerts": 0,
+      "automatic_negative_alerts": 6,
+      "median_report_seconds": 51.289,
+      "attempted_calls": 217,
+      "known_usage_calls": 217,
+      "unknown_usage_calls": 0,
+      "input_tokens": 457453,
+      "cached_input_tokens": 108976,
+      "output_tokens": 94486,
+      "api_list_cny_known_usage": null,
+      "api_actual_cny": null,
+      "api_list_per_correct_release_cny": null,
+      "labor_estimate_cny": "26.92707500",
+      "api_list_plus_labor_estimate_cny": null
+    }
+  },
+  "gpt_replacements": [
+    {
+      "window": "2023-06-15",
+      "run_id": "H03_E_1",
+      "archive": "beehears_output_retest_6144",
+      "protocol": "legacy"
+    },
+    {
+      "window": "2024-01-11",
+      "run_id": "H01_G_3",
+      "archive": "beehears_output_retest_6144",
+      "protocol": "legacy"
+    },
+    {
+      "window": "2023-10-23",
+      "run_id": "H02_E_3",
+      "archive": "beehears_failure_retest",
+      "protocol": "structured"
+    },
+    {
+      "window": "2023-10-23",
+      "run_id": "H02_G_3",
+      "archive": "beehears_failure_retest",
+      "protocol": "legacy"
+    },
+    {
+      "window": "2024-01-11",
+      "run_id": "H01_G_2",
+      "archive": "beehears_failure_retest",
+      "protocol": "structured"
+    },
+    {
+      "window": "2023-06-15",
+      "run_id": "H02_E_2",
+      "archive": "beehears_transport_retest",
+      "protocol": "structured"
+    }
+  ],
+  "scope": "Qwen 64k rerun; GPT 64k rerun with successful replacements for originally incomplete cases.",
+  "labor_hkd_per_hour": "125",
+  "cny_per_hkd": "0.85596",
+  "observed_mean_review_seconds": "453.0",
+  "labor_cny_per_referral": "13.46353750",
+  "gpt_retained_report_api_estimate_credits": "0.16527116",
+  "gpt_billing": {
+    "provider": "BeeHears",
+    "source": "https://ai.beehears.com/usage-logs/common",
+    "token_name": "MSBD5017 GPT-6.2 Sol",
+    "route": "GPT - Codex 0.1x",
+    "timezone": "Asia/Hong_Kong",
+    "campaign_start": "2026-12-05T22:54:00+08:00",
+    "campaign_cutoff": "2026-12-06T01:45:00+08:00",
+    "campaign_log_entries": 268,
+    "campaign_debit_credits": "0.216902",
+    "last_report_log_entries": 5,
+    "last_report_debit_credits": "0.003534",
+    "cny_per_credit": null,
+    "scope": "Total shown for the named token and time interval, covering the 64,000-token rerun, connectivity checks and subsequent targeted retries.",
+    "cny_estimate": {
+      "currency": "CNY",
+      "cny_per_credit": "1.055",
+      "campaign_api_cny": "0.22883161",
+      "last_report_api_cny": "0.00372837",
+      "quote_record": "audit/model_comparison/beehears_wallet_quote.json",
+      "basis": "Wallet-linked voucher quote including the payment fee. The campaign total includes the last report."
+    }
+  },
+  "gpt_wallet_quote": {
+    "observed_date": "2026-12-06",
+    "timezone": "Asia/Hong_Kong",
+    "wallet_url": "https://ai.beehears.com/wallet",
+    "voucher_url": "https://happp.cn/links/07CF8DDA",
+    "voucher_balance_credits": "20",
+    "voucher_price_cny": "20.00",
+    "payment_fee_cny": "1.10",
+    "quoted_payment_cny": "21.10",
+    "scope": "Public checkout quote for the 20-credit voucher linked from the BeeHears wallet. The wallet order history showed no records. The quote estimates the cost of replacing credits and does not establish the account's historical cash cost."
+  },
+  "gpt_reasoning_token_telemetry": {
+    "selected_calls": 217,
+    "reported_calls": 217,
+    "nonzero_calls": 113,
+    "total_tokens": 23714
+  },
+  "gpt_replacement_cost_estimates_cny": {
+    "per_credit": "1.055",
+    "campaign_api": "0.22883161",
+    "last_report_api": "0.00372837",
+    "retained_report_api": "0.17436107",
+    "campaign_api_plus_review": "27.15590661"
+  },
+  "qwen_billing_scope": "API list-price estimate from observed token usage, without an itemized charge."
+}

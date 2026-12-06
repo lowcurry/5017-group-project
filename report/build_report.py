@@ -4,9 +4,12 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+from collections import Counter
 from decimal import Decimal
 from pathlib import Path
 
+from reportlab.graphics import renderSVG
+from reportlab.graphics.shapes import Drawing, Line, Rect, String
 from reportlab.lib import colors
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.pagesizes import A4
@@ -31,6 +34,13 @@ RECOVERY = Path("audit/evidence_recovery/results")
 FORMAL = Path("baseline/experiments/formal_v1/result_summary.json")
 POLICIES = Path("decision_cost/results/policy-summary.csv")
 HISTORICAL = Path("baseline/audit/decision_replay_20261112/results.json")
+MODEL_AUDIT = Path("audit/model_comparison")
+MODEL_NAMES = {
+    "deepseek-flash": "DeepSeek V4.1 Flash",
+    "qwen3.8-flash": "Qwen 3.8 Flash",
+    "qwen3.8-max": "Qwen 3.8 Max",
+    "gpt-6.2-sol": "GPT-6.2 Sol",
+}
 
 
 def style(name, size, lead, color=NAVY, font="Times-Roman", after=6, before=0):
@@ -139,7 +149,37 @@ class Workflow(Flowable):
             c.line(x2, y2, x2 + direction, y2 - 2.6)
 
 
-def build(root, output, edition):
+def review_cost_figure(costs):
+    figure = Drawing(WIDTH, 153)
+    left, plot_width = 112, WIDTH - 179
+    range_cny = 800
+    def x(amount):
+        return left + float(amount) * plot_width / range_cny
+
+    review_color = colors.HexColor("#7BA3B5")
+    for amount in range(0, range_cny + 1, 200):
+        figure.add(Line(x(amount), 36, x(amount), 138, strokeColor=SUBTLE, strokeWidth=0.7))
+        figure.add(String(x(amount), 25, str(amount), textAnchor="middle", fontName="Helvetica",
+                          fontSize=8, fillColor=SLATE))
+    for index, (label, api, review) in enumerate(costs):
+        y = 129 - index * 20
+        figure.add(String(0, y - 2.5, label, fontName="Helvetica", fontSize=9, fillColor=NAVY))
+        for start, end, color in ((0, api, TEAL), (api, api + review, review_color)):
+            if end > start:
+                figure.add(Rect(x(start), y - 5, x(end) - x(start), 10, fillColor=color, strokeColor=None))
+        figure.add(String(WIDTH - 1, y - 2.5, f"{api + review:.2f}", textAnchor="end",
+                          fontName="Helvetica-Bold", fontSize=9, fillColor=NAVY))
+    figure.add(String(left + plot_width / 2, 13, "Estimated cost per 54 decisions (CNY)",
+                      textAnchor="middle", fontName="Helvetica", fontSize=8, fillColor=SLATE))
+    figure.add(String(WIDTH - 1, 143, "Total CNY", textAnchor="end", fontName="Helvetica-Bold",
+                      fontSize=8, fillColor=SLATE))
+    for legend_x, label, color in ((0, "API", TEAL), (48, "Review labor", review_color)):
+        figure.add(Rect(legend_x, 2, 8, 8, fillColor=color, strokeColor=None))
+        figure.add(String(legend_x + 12, 2, label, fontName="Helvetica", fontSize=8, fillColor=SLATE))
+    return figure
+
+
+def build(root, output, edition, chart_output=None):
     formal = read_json(root, FORMAL)
     groups = formal["by_group"]
     policies = {r["policy"]: r for r in read_rows(root, POLICIES)}
@@ -164,6 +204,73 @@ def build(root, output, edition):
     money_exact = f'{Decimal(billing["recorded_charge"]):.8f}'
     money_short = f'{Decimal(billing["recorded_charge"]):.2f}'
     recorded = human["observations"]
+    original_models = read_json(root, MODEL_AUDIT / "results/summary.json")["models"]
+    latest_models = read_json(root, MODEL_AUDIT / "current_results/summary.json")
+    selected = {
+        model: latest_models["models"][model] if model in latest_models["models"]
+        else original_models[model]["recovery"]
+        for model in MODEL_NAMES
+    }
+    gpt_billing = latest_models["gpt_billing"]
+    gpt_costs = latest_models["gpt_replacement_cost_estimates_cny"]
+    gpt_reasoning = latest_models["gpt_reasoning_token_telemetry"]
+    (report_count, claim_count, decision_count), = {
+        (row["scheduled_reports"], row["answerable_claims"], row["scheduled_decisions"])
+        for row in selected.values()
+    }
+    hourly_cny = Decimal(latest_models["labor_hkd_per_hour"]) * Decimal(latest_models["cny_per_hkd"])
+    mean_review_seconds = Decimal(latest_models["observed_mean_review_seconds"])
+    cny_per_review = hourly_cny * mean_review_seconds / 3600
+    all_review_cost = cny_per_review * decision_count
+    model_costs = {
+        model: (
+            Decimal(gpt_costs["retained_report_api"] if model == "gpt-6.2-sol" else row["api_list_cny_known_usage"]),
+            cny_per_review * row["referrals"],
+        )
+        for model, row in selected.items()
+    }
+    decision_rules = {
+        "share_direction": "USDC share direction",
+        "peak_follow_up_hour": "Peak follow-up hour",
+        "concentration_alert": "Concentration alert",
+    }
+    outcomes = {model: {} for model in MODEL_NAMES}
+    for archive, models in (("results/decisions.csv", original_models.keys() - latest_models["models"].keys()),
+                            ("current_results/by-decision.csv", latest_models["models"].keys())):
+        for row in read_rows(root, MODEL_AUDIT / archive):
+            if row["model"] in models and row["path"] == "recovery":
+                key = row["window"], row["case_id"]
+                model_outcomes = outcomes[row["model"]]
+                if key in model_outcomes:
+                    raise ValueError(f"Duplicate model comparison case: {row['model']} {key}")
+                model_outcomes[key] = row
+    reference = outcomes["deepseek-flash"]
+    for model, model_outcomes in outcomes.items():
+        if model_outcomes.keys() != reference.keys() or any(
+            (row["rule"], row["expected"]) != (reference[key]["rule"], reference[key]["expected"])
+            for key, row in model_outcomes.items()
+        ):
+            raise ValueError(f"Mismatched reference decisions for {model}")
+    rule_totals = Counter(row["rule"] for row in reference.values())
+    if rule_totals.keys() != decision_rules.keys() or sum(rule_totals.values()) != decision_count:
+        raise ValueError("Model comparison decision counts differ from the scheduled rules")
+    automatic = {
+        model: Counter(row["rule"] for row in model_outcomes.values() if row["outcome"] == "correct")
+        for model, model_outcomes in outcomes.items()
+    }
+    if any(sum(automatic[model].values()) != row["correct_auto_decisions"] for model, row in selected.items()):
+        raise ValueError("Reported automatic decisions differ from the paired archive")
+    qwen_covered = Counter(
+        row["rule"] for key, row in outcomes["qwen3.8-flash"].items()
+        if row["outcome"] == "deferred" and outcomes["qwen3.8-max"][key]["outcome"] == "correct"
+    )
+    qwen_api_premium = model_costs["qwen3.8-max"][0] - model_costs["qwen3.8-flash"][0]
+    qwen_break_even_review_cost = qwen_api_premium / sum(qwen_covered.values())
+    qwen_modeled_cost_difference = sum(model_costs["qwen3.8-flash"]) - sum(model_costs["qwen3.8-max"])
+    cost_by_review_time = [
+        hourly_cny * Decimal(str(obs["seconds"])) * decision_count / 3600
+        for obs in recorded
+    ]
     minutes = elapsed(sum(x["seconds"] for x in recorded))
     timing_rows = list(timing["events"].values())
     t1, t2 = (f'{x["median_incremental_wall_ms"]:.2f}' for x in timing_rows)
@@ -256,6 +363,14 @@ def build(root, output, edition):
       f"{totals['baseline']['to_human']} to {totals['recovery']['to_human']} across {n_cases} paired decisions "
       f"in three held-out windows. Both paths recorded zero automatic errors.", "item")
 
+
+    referrals = [row["referrals"] for row in selected.values()]
+    totals_cny = [api + labor for api, labor in model_costs.values()]
+    p(f"4. <b>Review workload differed across four tested configurations.</b> On the same {decision_count} scheduled decisions, "
+      f"four model configurations referred {min(referrals)} to {max(referrals)} cases. Estimated API and "
+      f"review costs ranged from CNY {min(totals_cny):.2f} to CNY {max(totals_cny):.2f}. Qwen Max "
+      f"correctly resolved all {decision_count} decisions automatically. GPT-6.2 Sol led on claim reproducibility "
+      "before recovery, and DeepSeek led on correct releases after recovery.", "item")
 
     new_page("II. BUSINESS &amp; MARKET ANALYSIS", "Who needs a second check on a liquidity alert?")
 
@@ -483,7 +598,7 @@ def build(root, output, edition):
     p("The June archive includes 11 reports from first attempts and 7 produced after retries; both "
       "publication paths evaluated the exact same saved reports.", "small")
     table(["Resource", "Recorded result", "Measurement scope"], [
-        ["DeepSeek API charges", f"<b>CNY {money_short}</b> (exact: {money_exact}) across all three held-out windows; 0 extra calls for recovery.",
+        ["DeepSeek API charges<br/>(November 2026)", f"<b>CNY {money_short}</b> (exact: {money_exact}) across all three held-out windows. Recovery used zero extra calls.",
          f'Billing export matches {billing["provider_usage"]["request_count"]} requests with usage; '
          f'{billing["requests_without_reported_usage"]} failed requests reported no tokens.'],
         ["Human review time", f'<b>{minutes}</b> across two correct reviews '
@@ -497,16 +612,130 @@ def build(root, output, edition):
 
     p("<b>Table 8.</b> Both paths use the same billed reports. The review times apply to the two observed "
       "June referrals. Local timing covers verification and publication in October and January.", "caption")
-    p("Limitations and scope of evidence", "h2")
-    p("The study covers one pool, three decision types and one report-generating model. Repeated runs "
-      "within a window reuse the same event data. The three held-out windows test citation recovery. "
-      "The routing strategies were evaluated on the two development events. A live trading study "
-      "would need actual fills, gas costs and returns.")
+    p("Evaluation scope", "h2")
+    p("The evaluations cover one pool and three decision types. Repeated runs within a window share "
+      "the same event data. The paired citation-recovery experiment used DeepSeek, while the next "
+      "section compares four report-generating configurations on the same three windows. The routing "
+      "strategies were evaluated on the two development events. A live trading study would measure "
+      "fills, gas costs and returns.")
     p("Future work", "h2")
     p("Freeze the routing policy and test it on new market events—including multiple independent "
       "non-alert windows to bound false-positive rates—then benchmark it side-by-side against an "
       "analyst's existing workflow, logging review minutes and release errors directly.")
 
+
+    p("December model comparison settings", "h2")
+    table(["Model and request ID", "API source", "Requested reasoning"], [
+        ["DeepSeek V4.1 Flash<br/><font name='Courier' size='8'>deepseek-flash</font>",
+         "DeepSeek official Chat Completions<br/>api.deepseek.com/chat/completions",
+         "Disabled<br/>thinking.type = disabled"],
+        ["Qwen 3.8 Flash<br/><font name='Courier' size='8'>qwen3.8-flash</font>",
+         "Alibaba Cloud Model Studio (Bailian), Beijing workspace<br/>/compatible-mode/v1/chat/completions",
+         "Disabled<br/>enable_thinking = false"],
+        ["Qwen 3.8 Max<br/><font name='Courier' size='8'>qwen3.8-max</font>",
+         "Alibaba Cloud Model Studio (Bailian), Beijing workspace<br/>/compatible-mode/v1/chat/completions",
+         "Disabled<br/>enable_thinking = false"],
+        ["GPT-6.2 Sol<br/><font name='Courier' size='8'>gpt-6.2-sol</font>",
+         "BeeHears Responses gateway, GPT - Codex 0.1x<br/>ai.beehears.com/v1/responses",
+         "Low<br/>reasoning.effort = low"],
+    ], [119, WIDTH - 231, 112])
+    p(f"<b>Table 9.</b> Settings sent in the API requests. In the selected GPT cohort, BeeHears reported "
+      f"reasoning tokens for {gpt_reasoning['reported_calls']}/{gpt_reasoning['selected_calls']} calls, "
+      f"with a positive count in {gpt_reasoning['nonzero_calls']} calls.", "caption")
+
+    new_page("III. TECHNICAL SOLUTIONS &amp; DESIGN  /  MODEL COMPARISON",
+             "Model capability and decision coverage")
+    p(f"Each configuration covered the same {report_count} scheduled reports in the December runs on three "
+      f"held-out windows. The comparison uses {claim_count} answerable claim slots, {decision_count} paired "
+      "decisions, the same reference answers and the same verifier. The windows contain historical events "
+      "from June 2023, October 2023 and January 2024.")
+    table(["Model", "Reports completed", "Correct and reproducible", "Correctly published",
+           "Referred", "Automatic errors"], [
+        [MODEL_NAMES[model], f'{row["completed_reports"]}/{report_count}',
+         f'{row["raw_correct_reproducible"]}/{claim_count}', f'{row["published_correct"]}/{claim_count}',
+         f'{row["referrals"]}/{decision_count}',
+         f'{row["auto_errors"]}/{row["correct_auto_decisions"] + row["auto_errors"]}']
+        for model, row in selected.items()
+    ], [105, 64, 93, 81, 63, WIDTH - 406])
+    p("<b>Table 10.</b> Reproducibility uses the original reports. Correct releases, referrals and automatic "
+      "errors use the reports after citation recovery. The automatic-error denominator counts cases handled "
+      "without a reviewer.", "caption")
+    table(["Decision rule", *MODEL_NAMES.values()], [
+        [label, *[f"{automatic[model][rule]}/{rule_totals[rule]}" for model in MODEL_NAMES]]
+        for rule, label in decision_rules.items()
+    ], [118, 101, 92, 92, WIDTH - 403])
+    p("<b>Table 11.</b> Correct automatic decisions after recovery, divided by scheduled decisions of each "
+      "type. Cases referred to a reviewer remain in the denominator. Repeated prompts share event data.",
+      "caption")
+    gpt = selected["gpt-6.2-sol"]
+    deepseek = selected["deepseek-flash"]
+    qwen_max = selected["qwen3.8-max"]
+    qwen_flash = selected["qwen3.8-flash"]
+    common_cap_flash = original_models["qwen3.8-flash"]["recovery"]
+    p("Where the higher model tier helped", "h2")
+    p(f"With the same Bailian route and thinking setting, Qwen Max got {qwen_max['raw_correct_reproducible']} "
+      f"raw claims correct and reproducible and Qwen Flash got {qwen_flash['raw_correct_reproducible']}. "
+      f"Max resolved all {sum(qwen_covered.values())} cases that Flash referred: "
+      f"{qwen_covered['concentration_alert']} concentration alerts, {qwen_covered['peak_follow_up_hour']} peak hours "
+      f"and {qwen_covered['share_direction']} direction calls. The original matched 48,000-token run "
+      f"also showed fewer referrals with Max ({qwen_max['referrals']} versus {common_cap_flash['referrals']}). "
+      f"In that run, Flash completed {common_cap_flash['completed_reports']}/{report_count} reports. "
+      "The largest difference was in coverage of the claims needed for decisions.")
+    p("Which model produced the strongest claims?", "h2")
+    p(f"Sol led on reproducibility before recovery ({gpt['raw_correct_reproducible']}/{claim_count}) and "
+      f"resolved all {rule_totals['concentration_alert']} concentration-alert decisions. DeepSeek led after "
+      f"recovery ({deepseek['published_correct']}/{claim_count} correct releases) and resolved all "
+      f"{rule_totals['share_direction']} direction and {rule_totals['peak_follow_up_hour']} peak-hour decisions. "
+      "Both referred two cases. The differences show how report quality and evidence recovery shape different decisions.")
+    p("The original DeepSeek and Qwen Max runs capped input at 48,000 tokens. Qwen Flash and Sol "
+      "used 64,000-token reruns. Six Sol reports came from targeted reruns with up to 6,144 output tokens "
+      "per call, and some used JSON Schema. These results describe the tested configurations, including "
+      "their reasoning settings, budgets and submission protocols.", "small")
+
+    new_page("III. TECHNICAL SOLUTIONS &amp; DESIGN  /  ECONOMIC EVALUATION",
+             "How much does human review cost?")
+    total_manual_seconds = int(mean_review_seconds * decision_count)
+    hours, remainder = divmod(total_manual_seconds, 3600)
+    p(f"Two June reviews took {elapsed(recorded[0]['seconds'])} and {elapsed(recorded[1]['seconds'])}. "
+      f"At HKD {latest_models['labor_hkd_per_hour']}/hour and the 4 December 2026 rate of "
+      f"CNY {latest_models['cny_per_hkd']} per HKD, review labor costs CNY {hourly_cny:.3f}/hour. "
+      f"The observed mean of {mean_review_seconds:.0f} seconds gives CNY {cny_per_review:.2f} per decision.")
+    table(["Workflow", "Review load", "API (CNY)", "Review (CNY)", "Total (CNY)"], [
+        [MODEL_NAMES[model], f'{selected[model]["referrals"]}/{decision_count}', f"{api:.4f}",
+         f"{labor:.2f}", f"{api + labor:.2f}"]
+        for model, (api, labor) in model_costs.items()
+    ] + [["All-human review (projected)", f"{decision_count}/{decision_count}", "0.0000",
+          f"{all_review_cost:.2f}", f"{all_review_cost:.2f}"]], [153, 81, 84, 84, WIDTH - 402])
+    p(f"<b>Table 12.</b> December comparison, using the selected reports' token usage and estimated "
+      f"review labor. The all-human scenario projects {hours} h {elapsed(remainder)} for 54 decisions "
+      "using the mean of two June peak-hour reviews.", "caption")
+    p(f"Qwen Max's API premium over Flash was CNY {qwen_api_premium:.2f}. Avoiding "
+      f"{sum(qwen_covered.values())} referrals offsets that premium at CNY {qwen_break_even_review_cost:.3f} per "
+      f"review. At the study rate, Max's modeled total was CNY {qwen_modeled_cost_difference:.2f} lower. "
+      "DeepSeek and Sol each referred two decisions, so their estimated totals were close.")
+    costs_for_chart = [(MODEL_NAMES[model], api, labor) for model, (api, labor) in model_costs.items()]
+    costs_for_chart.append(("All-human projection", Decimal(0), all_review_cost))
+    figure = review_cost_figure(costs_for_chart)
+    flow.append(figure)
+    if chart_output is not None:
+        chart_output.parent.mkdir(parents=True, exist_ok=True)
+        renderSVG.drawToFile(figure, str(chart_output))
+    p(f"<b>Figure 2.</b> Estimated cost for 54 decisions. Using either observed review time gives "
+      f"an all-human projection of CNY {min(cost_by_review_time):.2f} to {max(cost_by_review_time):.2f}. "
+      "Both timings come from June peak-hour reviews.", "caption")
+    p(f"Sol's selected reports cost an estimated CNY {Decimal(gpt_costs['retained_report_api']):.4f} in API use. "
+      f"BeeHears debited {gpt_billing['campaign_debit_credits']} credits for the wider campaign, including "
+      f"probes and retries. At the voucher quote of CNY {gpt_costs['per_credit']} per credit, that debit "
+      f"corresponds to CNY {Decimal(gpt_costs['campaign_api']):.4f}.", "small")
+    table(["June case", "Reference", "Human", "DeepSeek Flash", "Qwen Flash", "Qwen Max", "GPT-6.2 Sol"], [
+        [obs["case_id"], outcomes["deepseek-flash"][WINDOWS[0], obs["case_id"]]["expected"][11:16],
+         f'{"Correct" if obs["correct"] else "Incorrect"}<br/>{elapsed(obs["seconds"])}',
+         *[{"correct": "Correct", "deferred": "Referred", "wrong": "Incorrect"}[
+             outcomes[model][WINDOWS[0], obs["case_id"]]["outcome"]] for model in MODEL_NAMES]]
+        for obs in recorded
+    ], [83, 58, 69, 75, 68, 66, WIDTH - 419])
+    p("<b>Table 13.</b> Two June peak follow-up decisions with timed human answers. Reference hours are UTC. "
+      "The four model columns show the corresponding decisions after citation recovery.", "caption")
 
     new_page("IV. TOKENOMICS AND INCENTIVES", "Intentional no-token design")
 
@@ -526,7 +755,15 @@ def build(root, output, edition):
       "both publication paths for all 54 holdout reports. The root <b>README.md</b> lists the other offline checks "
       "and shows how to compile, deploy and test EvidenceRegistry in a working copy of baseline/.")
     flow.append(Preformatted("python3 -B audit/holdout_validation/replay.py", STYLES["code"]))
-    eight_page_cutoff = len(flow)
+    p("Use <b>audit/model_comparison/</b> to reproduce the December four-model comparison. The archive "
+      "contains the captured reports, model settings, token rates and BeeHears billing records. "
+      "The first command scores the original runs. The second scores the updated Qwen Flash and Sol cohorts.", "small")
+    flow.append(Preformatted(
+        "mc=audit/model_comparison\n"
+        'python3 -B "$mc/score.py" --archive "$mc/results" --output /tmp/curve-original\n'
+        'python3 -B "$mc/current_results.py" --output /tmp/curve-current',
+        STYLES["code"]))
+    main_report_end = len(flow)
     p("Build and test the local contract", "h2")
     p("In a working copy of baseline/, install locked dependencies with pnpm install --frozen-lockfile --ignore-scripts. "
       "Run pnpm run anchor to compile and deploy EvidenceRegistry to the in-memory chain, register the "
@@ -614,13 +851,15 @@ def build(root, output, edition):
     output.parent.mkdir(parents=True, exist_ok=True)
     SimpleDocTemplate(str(output), pagesize=A4, leftMargin=MARGIN, rightMargin=MARGIN,
                       topMargin=46, bottomMargin=54, invariant=True).build(
-                          flow[:eight_page_cutoff], onFirstPage=footer, onLaterPages=footer)
+                          flow[:main_report_end], onFirstPage=footer, onLaterPages=footer)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--edition", default="Technical Report | 27 November 2026")
+    parser.add_argument("--cost-chart", type=Path, help="Also export the cost figure as SVG")
+    parser.add_argument("--edition", default="Technical Report | 6 December 2026")
     opts = parser.parse_args()
-    build(opts.repo, opts.output or opts.repo / "MSBD5017_Final_Project_Report.pdf", opts.edition)
+    build(opts.repo, opts.output or opts.repo / "MSBD5017_Final_Project_Report.pdf", opts.edition,
+          opts.cost_chart)

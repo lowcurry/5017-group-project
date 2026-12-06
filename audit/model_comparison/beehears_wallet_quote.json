@@ -1,0 +1,11 @@
+{
+  "observed_date": "2026-12-06",
+  "timezone": "Asia/Hong_Kong",
+  "wallet_url": "https://ai.beehears.com/wallet",
+  "voucher_url": "https://happp.cn/links/07CF8DDA",
+  "voucher_balance_credits": "20",
+  "voucher_price_cny": "20.00",
+  "payment_fee_cny": "1.10",
+  "quoted_payment_cny": "21.10",
+  "scope": "Public checkout quote for the 20-credit voucher linked from the BeeHears wallet. The wallet order history showed no records. The quote estimates the cost of replacing credits and does not establish the account's historical cash cost."
+}

@@ -1,0 +1,14 @@
+{
+  "qwen3.8-flash": {
+    "cny": null,
+    "source": "Bailian cost dashboard displayed CNY 0.00 at project API-key level with no itemized billed rows. No model-specific reconciliation."
+  },
+  "qwen3.8-max": {
+    "cny": null,
+    "source": "Bailian cost dashboard displayed CNY 0.00 at project API-key level with no itemized billed rows. No model-specific reconciliation."
+  },
+  "deepseek-flash": {
+    "cny": null,
+    "source": "No reconciled invoice for this new run. November invoice is maintained in the original holdout archive only."
+  }
+}
